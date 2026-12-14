@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автокредит</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --f:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --blue:#2f6bff; --mint:#16a37a; --coral:#e5484d; --sun:#e08a00; --slate:#7a849c; --violet:#6e56cf;
+  --r:16px;
+}
+[data-theme=light]{
+  --bg:#f5f5f3; --card:#ffffff; --card2:#fafaf8; --line:#e8e6e1; --line2:#d9d6cf;
+  --ink:#17181c; --ink2:#4a4d57; --mute:#8b8e98; --field:#f6f5f2; --grid:#eeece7; --sel:#eef3ff;
+  --shadow:0 1px 2px rgba(20,20,30,.04),0 8px 24px -16px rgba(20,20,30,.18);
+  --mint-t:#16a37a; --coral-t:#d63b40;
+}
+[data-theme=dark]{
+  --bg:#0d0f14; --card:#15181f; --card2:#1a1e27; --line:#252a35; --line2:#323949;
+  --ink:#eceef3; --ink2:#b4b9c6; --mute:#7c8292; --field:#10131a; --grid:#1f2430; --sel:#172447;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -18px rgba(0,0,0,.7);
+  --blue:#5b8cff; --mint:#2ecf9c; --coral:#ff6b6f; --sun:#ffb340;
+  --mint-t:#2ecf9c; --coral-t:#ff6b6f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit;font-size:inherit}
+.n{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+svg{flex:none}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:14px;padding:14px 24px;position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{margin:0;font-size:18px;font-weight:600;display:flex;align-items:center;gap:10px}
+.top h1 svg{color:var(--blue)}
+.top p{margin:0;color:var(--mute);font-size:13px}
+.spacer{flex:1}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:6px 11px;border-radius:7px;font-weight:500;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.seg button:not(.on):hover{color:var(--ink);background:var(--field)}
+@media (max-width:640px){.top{flex-wrap:wrap;padding:12px 14px;gap:10px}.top>div:first-child{flex:1 1 100%}.top p{display:none}.spacer{display:none}.layout{padding:14px}}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr);gap:20px;padding:20px 24px 40px;max-width:1440px;margin:0 auto}
+@media (max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}}
+aside{position:sticky;top:76px;align-self:start;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 92px);overflow:auto;scrollbar-width:thin;padding-bottom:4px}
+@media (max-width:1000px){aside{position:static;max-height:none}}
+main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* sidebar */
+.ctl{padding:14px 16px}
+.head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.head .t{font-weight:600;font-size:14.5px}
+.head .d{font-size:12.5px;color:var(--mute)}
+.head > svg{width:18px;height:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}
+.fl{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--ink2);margin:0 0 5px 1px}
+.field{display:flex;align-items:center;gap:5px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:0 11px;height:40px;transition:border-color .15s,box-shadow .15s;min-width:0}
+.field:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 15%,transparent)}
+.field span{color:var(--mute);font-size:13px}
+.field input{flex:1;min-width:0;width:100%;border:0;background:transparent;color:var(--ink);outline:none;font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
+.field input::-webkit-inner-spin-button{opacity:.4}
+[data-theme=dark] input[type=date]{color-scheme:dark}
+.field.big{height:46px}
+.field.big input{font-size:18px;font-weight:600}
+.loan{display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:9px 12px;border-radius:10px;background:var(--sel);font-size:13px;color:var(--ink2)}
+.loan b{font-size:15px;color:var(--ink);font-weight:600}
+.freq{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:3px}
+.freq button{border:0;background:transparent;color:var(--ink2);border-radius:7px;padding:7px 2px;font-size:12.5px;font-weight:500;cursor:pointer}
+.freq button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.auto{font-size:12px;color:var(--mute);margin-top:8px;min-height:18px}
+.auto a{color:var(--blue);cursor:pointer;font-weight:500}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--field);color:var(--ink2);border-radius:8px;padding:6px 0;font-weight:500;font-size:12.5px;cursor:pointer}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.reset{margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:500;cursor:pointer}
+.reset:hover{color:var(--ink);border-color:var(--line2)}
+.row2{margin-top:10px}
+.loan small{display:block;font-size:11.5px;color:var(--mute)}
+.feesum{margin-left:auto;font-weight:600;color:var(--ink)}
+.fee{display:grid;grid-template-columns:minmax(0,1fr) 112px 30px;gap:6px;margin-bottom:6px;align-items:center}
+.fee .field{height:36px;padding:0 9px}
+.fee .field input{font-size:14px}
+.fee .del{height:30px;width:30px;border:0;background:transparent;color:var(--mute);border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.fee .del:hover{background:var(--field);color:var(--coral-t)}
+.addfee{display:flex;align-items:center;gap:6px;border:1px dashed var(--line2);background:transparent;color:var(--ink2);border-radius:10px;padding:7px 10px;width:100%;justify-content:center;font-size:12.5px;font-weight:500;cursor:pointer}
+.addfee:hover{color:var(--blue);border-color:var(--blue)}
+.asof{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2);display:flex;gap:7px;align-items:flex-start}
+.asof svg{margin-top:1px}
+.split{margin:6px 0 4px;padding:10px 0 4px;border-top:1px solid var(--line)}
+.split .k{font-size:12px;color:var(--mute);margin-bottom:6px}
+.sbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--grid)}
+.sbar i{display:block;height:100%}
+.slg{display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px}
+.slg b{font-weight:600}
+.split .m{font-size:12px;color:var(--mute);margin-top:4px}
+.cb{color:var(--blue)} .cc{color:var(--coral-t)} .cv{color:var(--violet)} .cs{color:var(--sun)}
+[data-theme=dark] .cv{color:#a08cff}
+.flow{overflow-x:auto}
+.fh,.fr{display:grid;grid-template-columns:70px minmax(80px,1fr) minmax(80px,1fr) 80px minmax(190px,1.5fr);gap:12px;align-items:center;min-width:560px}
+#flowChart{position:relative;width:100%;height:230px;margin-bottom:12px;touch-action:pan-y}
+#flowChart svg{display:block;width:100%;height:100%}
+.fr small.pc{font-size:11px;color:var(--mute);font-weight:500;margin-left:4px}
+#lgrid,#tLg{display:block}
+.tchart{position:relative;width:100%;height:320px;touch-action:pan-y}
+.tchart svg{display:block;width:100%;height:100%}
+.bgrp + .bgrp{margin-top:12px}
+.bgh{display:flex;align-items:baseline;gap:8px;font-size:12.5px;color:var(--ink2);font-weight:600;margin:0 2px 6px}
+.bgh b{margin-left:auto;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.bgh b span{color:var(--mute);font-weight:500}
+.mnav{display:none}
+.ysell{display:flex;align-items:center;gap:7px;margin:16px 0 0;font-size:13px;font-weight:600;color:var(--ink2)}
+.yr .g small{display:block;font-size:11.5px;font-weight:500;color:var(--mute);margin-bottom:1px}
+.exf{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--field);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:8px}
+.exf button{border:0;background:transparent;color:var(--ink2);border-radius:7px;padding:6px 2px;font-size:12px;font-weight:500;cursor:pointer}
+.exf button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.exy{font-size:12px;color:var(--mute);margin-top:8px;min-height:17px}
+.exy b{color:var(--ink2);font-weight:600}
+.vseg{display:flex;background:var(--field);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.vseg button{border:0;background:transparent;color:var(--ink2);border-radius:7px;padding:4px 10px;font-size:12px;font-weight:500;cursor:pointer}
+.vseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.bdnote{font-size:12px;color:var(--mute);margin:-4px 0 12px 27px}
+.fh{font-size:12px;color:var(--mute);padding:0 0 8px;border-bottom:1px solid var(--line)}
+.fh span:nth-child(n+2){text-align:right}
+.fr{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-variant-numeric:tabular-nums}
+.fr > span:nth-child(n+2){text-align:right;white-space:nowrap}
+.fr .y{font-weight:600}
+.fr.past{opacity:.55}
+.fr .y small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.fr .m{font-size:12.5px}
+
+/* help "?" */
+.q{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;border:1px solid var(--line2);color:var(--mute);font-size:10px;font-weight:600;cursor:help;flex:none;user-select:none;line-height:1}
+.q:hover,.q:focus{color:var(--ink);border-color:var(--ink2);outline:none}
+#tip .tb{color:#86a8ff} #tip .tg{color:#4fd8a8} #tip .tr{color:#ff8f92} #tip .ty{color:#ffc561} #tip .tm{opacity:.65}
+#tip hr{border:0;border-top:1px solid rgba(255,255,255,.15);margin:6px 0}
+[data-theme=dark] #tip{background:#262b36;border:1px solid #3a4150}
+#tip{position:fixed;left:0;top:0;z-index:9999;max-width:300px;padding:10px 12px;border-radius:10px;background:#17181c;color:#f3f4f6;font-size:12.5px;line-height:1.45;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}
+#tip.show{opacity:1}
+#tip b{font-weight:600}
+#tip .ex{display:block;margin-top:5px;opacity:.75}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{padding:13px 15px;min-width:0}
+.kpi .l{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);font-weight:500}
+.kpi .l svg{width:17px;height:17px}
+.kpi .l .q{margin-left:auto}
+.kpi .v{font-size:24px;font-weight:600;margin:8px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{font-size:12.5px;color:var(--mute);min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:4px;border-radius:4px;background:var(--grid);margin-top:9px;overflow:hidden}
+.bar div{height:100%;background:var(--blue);border-radius:4px;transition:width .3s}
+.pos{color:var(--mint-t)} .neg{color:var(--coral-t)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:500;color:var(--mint-t)}
+
+/* panels */
+.panel{padding:16px 18px;min-width:0}
+.ph{display:flex;align-items:center;gap:9px;margin-bottom:12px;flex-wrap:wrap}
+.ph h2{margin:0;font-size:15.5px;font-weight:600}
+.ph > svg{width:18px;height:18px}
+.ph .sub{color:var(--mute);font-size:12.5px;width:100%;margin:-6px 0 0 27px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-left:auto}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.legend i.box{width:10px;height:10px;border-radius:3px}
+
+.chartrow{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px}
+@media (max-width:1250px){.chartrow{grid-template-columns:minmax(0,1fr)}}
+#chart{position:relative;width:100%;height:340px;touch-action:pan-y}
+#chart svg{display:block;width:100%;height:100%}
+.summary{border-radius:12px;padding:12px 14px;background:var(--card2);border:1px solid var(--line)}
+.summary h3{margin:0 0 4px;font-size:13.5px;font-weight:600}
+.si{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.si:first-of-type{border-top:0}
+.si svg{width:16px;height:16px}
+.si .k{flex:1;color:var(--ink2)}
+.si .v{font-weight:600;text-align:right;white-space:nowrap}
+
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.yr{border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:10px 12px;min-width:0}
+.yr .y{font-weight:600;font-size:13px}
+.yr .r{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:3px}
+.yr .r b{color:var(--ink2);font-weight:500}
+.yr .g{font-weight:600;font-size:15px;margin-top:6px}
+.meter{height:4px;border-radius:4px;background:var(--grid);margin-top:6px;overflow:hidden}
+.meter div{height:100%;border-radius:4px}
+
+.breakdown{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:760px){.breakdown{grid-template-columns:minmax(0,1fr)}}
+.donut{position:relative;width:200px;height:200px;margin:0 auto}
+.donut svg{width:200px;height:200px}
+.donut .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.donut .c .l{font-size:12px;color:var(--mute)}
+.donut .c .v{font-size:19px;font-weight:600}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.li{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);min-width:0}
+.li .dot{width:8px;height:28px;border-radius:4px;flex:none}
+.li .k{font-size:12.5px;color:var(--ink2)}
+.li .v{font-weight:600;font-size:15px}
+.li .p{margin-left:auto;font-weight:500;color:var(--mute);font-size:12.5px}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:10px}
+.tot{padding:9px 12px;border-radius:12px;border:1px dashed var(--line2);min-width:0}
+.tot .k{font-size:12px;color:var(--mute)}
+.tot .v{font-weight:600;font-size:16px;margin-top:1px}
+.tot .x{font-size:12px}
+
+/* compare table */
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th{font-size:12px;color:var(--mute);font-weight:500;text-align:right;padding:6px 12px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th small{display:block;font-weight:400;opacity:.8}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer;transition:background .12s}
+tbody tr:hover{background:var(--card2)}
+tbody tr.sel{background:var(--sel)}
+tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+td .now{color:var(--mute);font-size:12px;margin-left:6px}
+
+/* phone: two tabs (results / settings) switched by a bottom bar */
+@media (max-width:760px){
+  body{padding-bottom:84px}
+  .mnav{display:grid;grid-template-columns:1fr 1fr;gap:4px;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
+  .mnav button{border:0;background:transparent;color:var(--ink2);border-radius:10px;padding:11px 8px;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+  .mnav button.on{background:var(--ink);color:var(--bg)}
+  body[data-tab=res] aside{display:none}
+  body[data-tab=set] main{display:none}
+  .layout{gap:12px}
+  .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .kpi{padding:11px 12px}
+  .kpi .l{font-size:12.5px}
+  .kpi .v{font-size:20px;margin:6px 0 2px}
+  .kpi .s{white-space:normal;font-size:12px;line-height:1.35}
+  .panel{padding:14px 13px}
+  .ph .sub,.bdnote{margin-left:0}
+  .legend{margin-left:0;width:100%;gap:6px 12px;font-size:12px}
+  .fh,.fr{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);min-width:0;gap:8px}
+  .fh span:nth-child(4),.fr > span:nth-child(4){display:none}
+  .fr{font-size:12.5px}
+  .fr > span.m{white-space:normal}
+  .fr small.pc{display:block;margin:0}
+  .years{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .summary{padding:10px 12px}
+  table{font-size:13px;min-width:540px}
+  td,th{padding:8px 9px}
+  .donut,.donut svg{width:180px;height:180px}
+  .lgrid,.totals{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .li{padding:8px 10px;gap:8px}
+  .li .v{font-size:14px}
+  .chips{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .field input{font-size:16px}
+}
+@media (max-width:340px){.lgrid,.totals{grid-template-columns:minmax(0,1fr)}}
+
+/* trade-in tab */
+body[data-mode=ti] #loanView, body[data-mode=loan] #tiView{display:none}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:var(--ink2);margin-top:10px;cursor:pointer;line-height:1.4}
+.chk input{margin:2px 0 0;accent-color:var(--blue);width:15px;height:15px;flex:none}
+.wbar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin:2px 0 10px}
+.wbar i{display:block;height:100%}
+.wfr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.wfr .k{display:flex;align-items:center;gap:9px;color:var(--ink2)}
+.wfr .k i{width:8px;height:24px;border-radius:4px;flex:none}
+.wfr small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.wfr b{font-weight:600;white-space:nowrap}
+.wfr.neg b{color:var(--coral-t)} .wfr.pos b{color:var(--mint-t)}
+.wfr.wsum{border-bottom:0;border-top:2px solid var(--ink);margin-top:2px;font-size:15px}
+.wfr.wsum .k{color:var(--ink);font-weight:600}
+.wfr.wsum b{font-size:18px}
+table.when td small{display:block;font-size:11.5px;color:var(--mute)}
+table.when td.neg{color:var(--coral-t)} table.when td.pos{color:var(--mint-t)}
+.cmp2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card2);min-width:0}
+.opt.swap{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.opt h3{margin:0 0 6px;font-size:14px;font-weight:600}
+.opt .r{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-top:1px solid var(--line)}
+.opt h3 + .r{border-top:0}
+.opt .r span{color:var(--ink2)} .opt .r b{font-weight:600;text-align:right}
+.opt .r b.neg{color:var(--coral-t)}
+.tinote{font-size:12px;color:var(--mute);margin-top:10px}
+@media (max-width:760px){.cmp2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div>
+    <h1><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 16v-3a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3h-2"/><path d="M3 16h2m4 0h6"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg><span data-i="title"></span></h1>
+    <p data-i="subtitle"></p>
+  </div>
+  <div class="seg" id="modeSeg"><button data-m="loan" data-i="mLoan"></button><button data-m="ti" data-i="mTi"></button></div>
+  <div class="spacer"></div>
+  <div class="seg" id="langSeg"><button data-l="en">EN</button><button data-l="ru">RU</button><button data-l="uk">UA</button></div>
+  <div class="seg" id="themeSeg">
+    <button data-t="light" aria-label="light"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button data-t="dark" aria-label="dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div>
+
+<div class="layout" id="loanView">
+  <aside>
+    <div class="card ctl">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        <div><div class="t" data-i="tmT"></div><div class="d" data-i="tmD"></div></div>
+        <button class="reset" id="reset" data-i="reset"></button>
+      </div>
+      <div class="grid2">
+        <div><div class="fl"><t data-i="f_start"></t><span class="q" tabindex="0" data-h="h_start">?</span></div><div class="field"><input type="date" id="start"></div></div>
+        <div><div class="fl"><t data-i="f_first"></t><span class="q" tabindex="0" data-h="h_first">?</span></div><div class="field"><input type="date" id="first"></div></div>
+        <div><div class="fl"><t data-i="f_price"></t><span class="q" tabindex="0" data-h="h_price">?</span></div><div class="field"><span>$</span><input type="number" id="price" step="100" min="0" inputmode="decimal"></div></div>
+        <div><div class="fl"><t data-i="f_down"></t><span class="q" tabindex="0" data-h="h_down">?</span></div><div class="field"><span>$</span><input type="number" id="down" step="100" min="0" inputmode="decimal"></div></div>
+      </div>
+      <div class="row2"><div class="fl"><t data-i="f_fees"></t><span class="q" tabindex="0" data-h="h_fees">?</span><span class="feesum n" id="feeSum"></span></div>
+        <div id="feeList"></div>
+        <button class="addfee" id="addFee"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><t data-i="addFee"></t></button>
+      </div>
+      <div class="loan"><span><t data-i="f_loan"></t><small data-i="loanF"></small></span><b class="n" id="loanAmt"></b></div>
+      <div class="grid2">
+        <div><div class="fl"><t data-i="f_rate"></t><span class="q" tabindex="0" data-h="h_rate">?</span></div><div class="field"><input type="number" id="rate" step="0.01" min="0" inputmode="decimal"><span>%</span></div></div>
+        <div><div class="fl"><t data-i="f_term"></t><span class="q" tabindex="0" data-h="h_term">?</span></div><div class="field"><input type="number" id="term" step="1" min="1" inputmode="numeric"><span data-i="mo"></span></div></div>
+      </div>
+      <div class="row2"><div class="fl"><t data-i="f_freq"></t><span class="q" tabindex="0" data-h="h_freq">?</span></div>
+        <div class="freq" id="freq"><button data-f="52" data-i="fr52"></button><button data-f="26" data-i="fr26"></button><button data-f="12" data-i="fr12"></button></div></div>
+      <div class="row2"><div class="fl"><t data-i="f_pmt"></t><span class="q" tabindex="0" data-h="h_pmt">?</span></div><div class="field"><span>$</span><input type="number" id="pmt" step="0.01" min="0" inputmode="decimal"></div></div>
+      <div class="auto" id="autoLine"></div>
+      <div class="asof" id="asOf"></div>
+    </div>
+
+    <div class="card ctl">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+        <div><div class="t" data-i="mvT"></div><div class="d" data-i="mvD"></div></div>
+      </div>
+      <div class="grid2">
+        <div><div class="fl"><t data-i="f_mv"></t><span class="q" tabindex="0" data-h="h_mv">?</span></div><div class="field"><span>$</span><input type="number" id="mv" step="500" min="0" inputmode="decimal"></div></div>
+        <div><div class="fl"><t data-i="f_dep"></t><span class="q" tabindex="0" data-h="h_dep">?</span></div><div class="field"><input type="number" id="dep" step="1" min="0" max="90" inputmode="decimal"><span>%</span></div></div>
+      </div>
+    </div>
+
+    <div class="card ctl">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <div><div class="t" data-i="exT2"></div><div class="d" id="exD"></div></div>
+        <span class="q" tabindex="0" data-h="h_extra" style="margin-left:auto">?</span>
+      </div>
+      <div class="exf" id="exF"><button data-x="0" data-i="exF0"></button><button data-x="12" data-i="exF12"></button><button data-x="52" data-i="exF52"></button></div>
+      <div class="field big"><span>+$</span><input type="number" id="extra" step="5" min="0" inputmode="decimal"></div>
+      <div class="chips" id="chips"></div>
+      <div class="exy" id="exY"></div>
+    </div>
+
+    <div class="card ctl">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sun)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        <div><div class="t" data-i="lmT"></div><div class="d" data-i="lmD"></div></div>
+        <span class="q" tabindex="0" data-h="h_lump" style="margin-left:auto">?</span>
+      </div>
+      <div class="grid2">
+        <div><div class="fl" data-i="lmA"></div><div class="field"><span>$</span><input type="number" id="lump" step="500" min="0" inputmode="decimal"></div></div>
+        <div><div class="fl" data-i="lmW"></div><div class="field"><input type="date" id="lumpDate"></div></div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="kpis">
+      <div class="card kpi">
+        <div class="l"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M10 21v-5h4v5"/></svg><t data-i="kBal"></t><span class="q" tabindex="0" data-h="h_kBal">?</span></div>
+        <div class="v n" id="kBal"></div><div class="s" id="kBalS"></div>
+        <div class="bar"><div id="kBalM"></div></div>
+      </div>
+      <div class="card kpi">
+        <div class="l"><svg id="kUwIc" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 3v8M9 8l3 3 3-3"/></svg><t id="kUwL"></t><span class="q" tabindex="0" data-h="h_kUw">?</span></div>
+        <div class="v n" id="kUw"></div><div class="s" id="kUwS"></div>
+      </div>
+      <div class="card kpi">
+        <div class="l"><svg viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><circle cx="16" cy="10" r=".6" fill="var(--mint)"/></svg><t data-i="kSave"></t><span class="q" tabindex="0" data-h="h_kSave">?</span></div>
+        <div class="v n pos" id="kSave"></div><div class="s" id="kSaveS"></div>
+      </div>
+      <div class="card kpi">
+        <div class="l"><svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg><t data-i="kEnd"></t><span class="q" tabindex="0" data-h="h_kEnd">?</span></div>
+        <div class="v n" id="kEnd"></div><div class="s" id="kEndS"></div>
+      </div>
+    </div>
+
+    <section class="card panel">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 4 3 5-7"/></svg>
+        <h2 data-i="chT"></h2><span class="q" tabindex="0" data-h="h_chart">?</span>
+        <div class="vseg" id="chView"><button data-v="now" data-i="vNow"></button><button data-v="all" data-i="vAll"></button></div>
+        <div class="legend">
+          <span><i style="background:var(--blue)"></i><t data-i="lgDebt"></t></span>
+          <span><i style="background:var(--slate)"></i><t data-i="lgBase"></t></span>
+          <span><i style="background:var(--mint)"></i><t data-i="lgVal"></t></span>
+          <span><i class="box" style="background:color-mix(in srgb,var(--coral) 30%,transparent)"></i><t data-i="lgUw"></t></span>
+          <span><i class="box" style="background:color-mix(in srgb,var(--mint) 30%,transparent)"></i><t data-i="lgEq"></t></span>
+        </div>
+      </div>
+      <div class="chartrow">
+        <div id="chart"></div>
+        <div class="summary">
+          <h3 id="sumT"></h3>
+          <div class="split" id="split"></div>
+          <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 12V3M8.5 6.5 12 3l3.5 3.5"/></svg><span class="k" data-i="sCross"></span><span class="v n" id="sCross"></span></div>
+          <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="var(--slate)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="k" data-i="sCrossB"></span><span class="v n" id="sCrossB"></span></div>
+          <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg><span class="k" data-i="sEnd"></span><span class="v n" id="sEnd"></span></div>
+          <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><span class="k" data-i="sInt"></span><span class="v n" id="sInt"></span></div>
+          <div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="var(--sun)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg><span class="k" data-i="sVal"></span><span class="v n" id="sVal"></span></div>
+        </div>
+      </div>
+      <div class="ysell"><t data-i="ySell"></t><span class="q" tabindex="0" data-h="h_years">?</span></div>
+      <div class="years" id="years"></div>
+    </section>
+
+    <section class="card panel">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg>
+        <h2 data-i="flT"></h2><span class="q" tabindex="0" data-h="h_flow">?</span>
+        <div class="vseg" id="flMode"><button data-v="usd">$</button><button data-v="pct">%</button></div>
+        <div class="legend"><span><i class="box" style="background:var(--blue)"></i><t data-i="tPr"></t></span><span><i class="box" style="background:var(--coral)"></i><t data-i="tIn"></t></span></div>
+        <div class="sub" data-i="flS"></div>
+      </div>
+      <div id="flowChart"></div>
+      <div class="flow"><div class="fh"><span data-i="fY"></span><span data-i="fP"></span><span data-i="fI"></span><span data-i="fN"></span><span data-i="fPer"></span></div><div id="flow"></div></div>
+    </section>
+
+    <section class="card panel">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sun)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        <h2 data-i="bdT"></h2><span class="q" tabindex="0" data-h="h_bd">?</span>
+      </div>
+      <div class="bdnote" data-i="bdS"></div>
+      <div class="breakdown">
+        <div class="donut"><svg id="donut" viewBox="0 0 240 240"></svg><div class="c"><div><div class="l" data-i="totalPay"></div><div class="v n" id="dTot"></div></div></div></div>
+        <div><div class="lgrid" id="lgrid"></div><div class="totals" id="totals"></div></div>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round"><path d="M6 20V11M12 20V4M18 20v-6"/></svg>
+        <h2 data-i="cmT"></h2><span class="q" tabindex="0" data-h="h_cmp">?</span>
+        <div class="sub"><t data-i="cmS"></t> <t id="cmNote"></t></div>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th data-i="c1"></th><th><t data-i="c2"></t><small id="c2s"></small></th><th data-i="c3"></th><th data-i="c4"></th><th data-i="c5"></th><th data-i="c6"></th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table></div>
+    </section>
+  </main>
+</div>
+<div class="layout" id="tiView">
+  <aside>
+    <div class="card ctl">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 16v-3a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3h-2"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
+        <div><div class="t" data-i="tiCarT"></div><div class="d" data-i="tiCarD"></div></div>
+      </div>
+      <div class="grid2">
+        <div><div class="fl"><t data-i="f_tOwed"></t><span class="q" tabindex="0" data-h="h_tOwed">?</span></div><div class="field"><span>$</span><input type="number" id="tOwed" step="100" min="0" inputmode="decimal"></div></div>
+        <div><div class="fl"><t data-i="f_tOffer"></t><span class="q" tabindex="0" data-h="h_tOffer">?</span></div><div class="field"><span>$</span><input type="number" id="tOffer" step="500" min="0" inputmode="decimal"></div></div>
+      </div>
+      <div class="auto" id="tAutoLine"></div>
+    </div>
+
+    <div class="card ctl">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/><path d="M3 16v-3a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3h-2"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M12 1v3"/></svg>
+        <div><div class="t" data-i="tiNewT"></div><div class="d" data-i="tiNewD"></div></div>
+      </div>
+      <div class="grid2">
+        <div><div class="fl"><t data-i="f_tPrice"></t></div><div class="field"><span>$</span><input type="number" id="tPrice" step="500" min="0" inputmode="decimal"></div></div>
+        <div><div class="fl"><t data-i="f_tFees"></t><span class="q" tabindex="0" data-h="h_tFees">?</span></div><div class="field"><span>$</span><input type="number" id="tFees" step="50" min="0" inputmode="decimal"></div></div>
+        <div><div class="fl"><t data-i="f_tTax"></t><span class="q" tabindex="0" data-h="h_tTax">?</span></div><div class="field"><input type="number" id="tTax" step="0.5" min="0" max="30" inputmode="decimal"><span>%</span></div></div>
+        <div><div class="fl"><t data-i="f_tDown"></t></div><div class="field"><span>$</span><input type="number" id="tDown" step="500" min="0" inputmode="decimal"></div></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="tCredit" checked><span data-i="tiCredit"></span></label>
+    </div>
+
+    <div class="card ctl">
+      <div class="head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+        <div><div class="t" data-i="tiLoanT"></div><div class="d" data-i="tiLoanD"></div></div>
+        <button class="reset" id="tReset" data-i="reset"></button>
+      </div>
+      <div class="grid2">
+        <div><div class="fl"><t data-i="f_rate"></t></div><div class="field"><input type="number" id="tRate" step="0.01" min="0" inputmode="decimal"><span>%</span></div></div>
+        <div><div class="fl"><t data-i="f_term"></t></div><div class="field"><input type="number" id="tTerm" step="1" min="1" inputmode="numeric"><span data-i="mo"></span></div></div>
+      </div>
+      <div class="row2"><div class="fl"><t data-i="f_freq"></t></div>
+        <div class="freq" id="tFreq"><button data-f="52" data-i="fr52"></button><button data-f="26" data-i="fr26"></button><button data-f="12" data-i="fr12"></button></div></div>
+      <div class="row2"><div class="fl"><t data-i="f_tDep"></t><span class="q" tabindex="0" data-h="h_dep">?</span></div><div class="field"><input type="number" id="tDep" step="1" min="0" max="90" inputmode="decimal"><span>%</span></div></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="kpis">
+      <div class="card kpi"><div class="l"><svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-6 7 6v11"/></svg><t data-i="k_tFin"></t></div><div class="v n" id="tkFin"></div><div class="s" id="tkFinS"></div></div>
+      <div class="card kpi"><div class="l"><svg viewBox="0 0 24 24" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><t data-i="k_tPmt"></t></div><div class="v n" id="tkPmt"></div><div class="s" id="tkPmtS"></div></div>
+      <div class="card kpi"><div class="l"><svg id="tkNegIc" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 3v8M9 8l3 3 3-3"/></svg><t id="tkNegL"></t><span class="q" tabindex="0" data-h="h_tNeg">?</span></div><div class="v n" id="tkNeg"></div><div class="s" id="tkNegS"></div></div>
+      <div class="card kpi"><div class="l"><svg viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg><t data-i="k_tInt"></t></div><div class="v n" id="tkInt"></div><div class="s" id="tkIntS"></div></div>
+    </div>
+
+    <section class="card panel">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sun)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <h2 data-i="wfT"></h2>
+      </div>
+      <div class="wbar" id="tBar"></div>
+      <div id="tWf"></div>
+    </section>
+
+    <section class="card panel">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 4 3 5-7"/></svg>
+        <h2 data-i="tcT"></h2><span class="q" tabindex="0" data-h="h_tc">?</span>
+        <div class="legend">
+          <span><i style="background:var(--blue)"></i><t data-i="lgDebt"></t></span>
+          <span><i style="background:var(--mint)"></i><t data-i="tcVal"></t></span>
+          <span><i class="box" style="background:color-mix(in srgb,var(--coral) 30%,transparent)"></i><t data-i="lgUw"></t></span>
+          <span><i class="box" style="background:color-mix(in srgb,var(--mint) 30%,transparent)"></i><t data-i="lgEq"></t></span>
+        </div>
+      </div>
+      <div id="tChart" class="tchart"></div>
+    </section>
+
+    <section class="card panel">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--sun)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+        <h2 data-i="tdT"></h2><span class="q" tabindex="0" data-h="h_td">?</span>
+      </div>
+      <div class="bdnote" data-i="tdS"></div>
+      <div class="breakdown">
+        <div class="donut"><svg id="tDonut" viewBox="0 0 240 240"></svg><div class="c"><div><div class="l" data-i="tdTot"></div><div class="v n" id="tdTot"></div></div></div></div>
+        <div><div id="tLg"></div><div class="tinote" id="tdNote"></div></div>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--mint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h2 data-i="whT"></h2><span class="q" tabindex="0" data-h="h_when">?</span>
+        <div class="sub" data-i="whS"></div>
+      </div>
+      <div class="tablewrap"><table class="when">
+        <thead><tr><th data-i="wh1"></th><th data-i="wh2"></th><th data-i="wh3"></th><th data-i="wh4"></th><th data-i="wh5"></th><th data-i="wh6"></th><th data-i="wh7"></th></tr></thead>
+        <tbody id="tWhen"></tbody>
+      </table></div>
+    </section>
+
+    <section class="card panel">
+      <div class="ph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M6 20V11M12 20V4M18 20v-6"/></svg>
+        <h2 data-i="kcT"></h2>
+        <div class="sub" data-i="kcNote"></div>
+      </div>
+      <div class="cmp2" id="tKc"></div>
+      <div class="tinote" data-i="tiAssume"></div>
+    </section>
+  </main>
+</div>
+<nav class="mnav" id="mnav">
+  <button data-tab="res"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 4 3 5-7"/></svg><t data-i="mnRes"></t></button>
+  <button data-tab="set"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><t data-i="mnSet"></t></button>
+</nav>
+<div id="tip" role="tooltip"></div>
+
+<script>
+/* =================== CORE (pure math, tested separately) =================== */
+const Core = (() => {
+  const DAY = 864e5;
+  function nPayments(term, perYear){ return perYear===12 ? Math.round(term) : Math.round(term/12*perYear); }
+  function payDate(first, perYear, k){
+    if (perYear===12){ const d = new Date(first.getFullYear(), first.getMonth()+k, 1, 12); d.setDate(Math.min(first.getDate(), new Date(d.getFullYear(), d.getMonth()+1, 0).getDate())); return d; }
+    return new Date(first.getFullYear(), first.getMonth(), first.getDate() + k*(perYear===52?7:14), 12);
+  }
+  function annuity(principal, ratePct, perYear, n){
+    const r = ratePct/100/perYear; n = Math.max(1,n);
+    return r ? principal*r/(1-Math.pow(1+r,-n)) : principal/n;
+  }
+  // exFreq: 0 = extra added to every regular payment; 12 / 52 = extra paid monthly / weekly,
+  // each one credited at the next regular payment on or after its date
+  function simulate(cfg, extra, lump, lumpDate, today, exFreq){
+    const r = cfg.rate/100/cfg.perYear; let b = cfg.principal, k = 0, done = false, exStart = null, exJ = 0; const rows = [];
+    while (b > 0.005 && k < 3000){
+      const date = payDate(cfg.first, cfg.perYear, k), future = date > today, interest = b*r;
+      let ex = 0, isLump = false;
+      if (future && extra > 0){
+        if (!exFreq) ex = extra;
+        else { if (!exStart) exStart = date; while (payDate(exStart, exFreq, exJ) <= date){ ex += extra; exJ++; } }
+      }
+      let pay = cfg.pmt + ex;
+      if (future && lump > 0 && !done && lumpDate && date >= lumpDate){ pay += lump; done = true; isLump = true; }
+      pay = Math.min(pay, b + interest); ex = Math.min(ex, Math.max(0, pay - cfg.pmt));
+      if (pay <= interest + 1e-9){ rows.push({date, pay, interest, bal:b, future, stuck:true}); break; }
+      b -= pay - interest;
+      rows.push({date, pay, interest, bal:Math.max(b,0), future, ex, lump:isLump}); k++;
+    }
+    if (b > 0.005 && rows.length && !rows[rows.length-1].stuck) rows[rows.length-1].stuck = true;
+    if (!rows.length) rows.push({date:payDate(cfg.first,cfg.perYear,0), pay:0, interest:0, bal:0, future:true});
+    const past = rows.filter(x=>!x.future), fut = rows.filter(x=>x.future);
+    const sum = (a,f) => a.reduce((s,x)=>s+x[f],0);
+    const balNow = past.length ? past[past.length-1].bal : cfg.principal;
+    return { rows, past, fut, balNow, stuck: !!rows[rows.length-1].stuck, end: rows[rows.length-1].date,
+      lastPaid: past.length ? past[past.length-1].date : null,
+      paidInt: sum(past,'interest'), paidPrinc: cfg.principal - balNow, futInt: sum(fut,'interest'), futPay: sum(fut,'pay') };
+  }
+  function carValue(mv, depPct, d, today){ return mv*Math.pow(1-Math.min(.9,depPct/100), Math.max(0,(d-today)/(365.25*DAY))); }
+  function crossDate(sim, mv, depPct, today){
+    if (sim.balNow <= mv) return 'now';
+    const x = sim.fut.find(r => r.bal <= carValue(mv, depPct, r.date, today));
+    return x ? x.date : null;
+  }
+  return { nPayments, payDate, annuity, simulate, carValue, crossDate };
+})();
+/* =================== /CORE =================== */
+
+const DEFAULTS = { start:'2024-09-01', price:40000, down:4000, fees:[{key:'feeReg', a:100}], rate:8.5, term:84, perYear:26, first:'2024-09-15', pmt:263.49, mv:26000, dep:15, extra:50, lump:0 };
+const TODAY = new Date(); TODAY.setHours(12,0,0,0);
+
+/* =================== i18n =================== */
+const T = {
+ru:{title:'Автокредит',subtitle:'Сколько должен, сколько уйдёт на проценты и что дают доплаты',reset:'Сбросить',
+ tmT:'Условия кредита',tmD:'Возьми цифры из своего договора',f_price:'Цена машины',f_down:'Первый взнос',f_fees:'Сборы в кредит',f_rate:'Ставка в год',f_loan:'Сумма кредита',
+ f_term:'Срок',mo:'мес.',f_first:'Первый платёж',f_freq:'Как часто платишь',fr52:'Раз в неделю',fr26:'Раз в 2 недели',fr12:'Раз в месяц',f_pmt:'Платёж',
+ autoLine:'Платежей: {n} · последний {d}',useAuto:'По формуле: {x}',stuck:'Платёж меньше процентов — долг не уменьшается',
+ mvT:'Машина сейчас',mvD:'Нужно, чтобы понять, ты «под водой» или нет',f_mv:'Стоит сейчас',f_dep:'Дешевеет в год',
+ exT:'Доплата к каждому платежу',exD:'Сверху к обычным {p}',lmT:'Разовый взнос',lmD:'Одна сумма в счёт долга',
+ kBal:'Осталось выплатить',kBalS:'погашено {p}% · на {d}',kBalS0:'платежи начнутся {d}',uwL:'Под водой',okL:'Машина дороже долга',uwS:'долг больше цены машины',okS:'можно продать и закрыть кредит',
+ kSave:'Сэкономишь',kSaveS:'на процентах с доплатой {x}',kSaveN:'добавь доплату слева',kEnd:'Последний платёж',earlier:'на {m} раньше',onTime:'по графику',
+ chT:'Долг и цена машины',lgDebt:'Долг',lgBase:'Долг без доплат',lgVal:'Цена машины',lgUw:'Под водой',lgEq:'Машина дороже долга',out:'Машина дороже долга',
+ sumWith:'С доплатой {x}',sumNo:'Без доплат',sCross:'Машина дороже долга с',sCrossB:'А без доплат с',sEnd:'Последний платёж',sInt:'Ещё уйдёт на проценты',sVal:'Машина будет стоить',
+ now:'уже сейчас',never:'после кредита',yEnd:'Конец {y}',yDebt:'Долг',yVal:'Машина',tDebt:'Долг',tBase:'без доплат',tVal:'Машина',tDiff:'Разница',
+ bdT:'Из чего складывается цена',totalPay:'Всего заплатишь',p1:'Первый взнос',p2:'Долг уже погашен',p3:'Проценты уже отданы',p4:'Долг остался',p5:'Проценты ещё впереди',
+ tt1:'Цена машины',tt2:'Проценты за весь кредит',tt2x:'было бы {x}',tt3:'Уже заплатил по кредиту',
+ cmT:'Сколько добавлять к платежу',cmS:'Нажми на строку — она выберется слева',c1:'Добавляю',c2:'Плачу',c3:'Кредит закрою',c4:'Быстрее на',c5:'Сэкономлю',c6:'Машина дороже долга с',asNow:'как сейчас',
+ per52:'каждую неделю',per26:'каждые 2 недели',per12:'каждый месяц',y:'г.',m:'мес.',
+ mon:['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],monS:['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'],
+ h_price:['Сколько стоит машина вместе с налогом.','Пример: машина $30 000 + налог 13% = $33 900.'],
+ h_down:['Деньги, которые ты отдал сразу при покупке. На эту сумму кредит меньше.','Пример: цена $33 900, взнос $3 900 — в кредит идёт $30 000.'],
+ h_fees:['Что дилер добавил в кредит сверху: регистрация, гарантия, страховка. На эти деньги тоже начисляются проценты.','Пример: регистрация $60. Нет таких — оставь 0.'],
+ h_rate:['Годовой процент из договора (APR).','Пример: 8% с долга $10 000 — около $800 процентов за первый год.'],
+ h_term:['На сколько месяцев взят кредит. Чем дольше срок, тем меньше платёж, но больше процентов.','Пример: 60 мес. = 5 лет, 84 мес. = 7 лет.'],
+ h_first:['Дата самого первого платежа. От неё считается, сколько ты уже выплатил.',''],
+ h_freq:['Как часто банк списывает платёж.','Пример: раз в 2 недели — это 26 платежей в год.'],
+ h_pmt:['Сумма одного обычного платежа. Считается сама. Если в выписке банка другая цифра — впиши её.',''],
+ h_mv:['За сколько реально продать машину сегодня. Посмотри объявления с тем же годом и пробегом.','Пример: похожие продаются за $14–16 тыс. — впиши $15 000.'],
+ h_dep:['На сколько процентов машина теряет в цене каждый год. Обычно 10–20%. Не знаешь — оставь 15%.','Пример: $20 000 при 15% через год ≈ $17 000.'],
+ h_extra:['Сколько добавить сверху к каждому платежу. Доплата целиком уменьшает долг, поэтому процентов набегает меньше.','Пример: платёж $300 + доплата $50 = платишь $350.'],
+ h_lump:['Одна крупная сумма в счёт долга, например премия или возврат налога. Укажи, когда внесёшь.','Пример: $2 000 в мае.'],
+ h_kBal:['Сколько ещё должен банку без будущих процентов.',''],
+ h_kUw:['Хватит ли денег от продажи машины, чтобы закрыть кредит. «Под водой» — долг больше, чем стоит машина.','Пример: долг $20 000, машина $15 000 — под водой на $5 000.'],
+ h_kSave:['Сколько процентов не отдашь банку благодаря доплатам.',''],
+ h_kEnd:['Когда закроешь кредит с учётом доплат.',''],
+ h_chart:['Синяя линия — сколько должен. Зелёная — сколько стоит машина. Красная зона — долг больше машины, зелёная — машина уже дороже долга.','Наведи на график, чтобы увидеть цифры на любую дату.'],
+ h_bd:['Полная цена машины в кредит: взнос, сам долг и проценты банку.',''],
+ h_cmp:['Что будет, если добавлять к каждому платежу разные суммы.','Пример: +$50 — кредит закроется раньше и процентов будет меньше.']},
+uk:{title:'Автокредит',subtitle:'Скільки винен, скільки піде на відсотки та що дають доплати',reset:'Скинути',
+ tmT:'Умови кредиту',tmD:'Візьми цифри зі свого договору',f_price:'Ціна авто',f_down:'Перший внесок',f_fees:'Збори в кредит',f_rate:'Ставка на рік',f_loan:'Сума кредиту',
+ f_term:'Строк',mo:'міс.',f_first:'Перший платіж',f_freq:'Як часто платиш',fr52:'Раз на тиждень',fr26:'Раз на 2 тижні',fr12:'Раз на місяць',f_pmt:'Платіж',
+ autoLine:'Платежів: {n} · останній {d}',useAuto:'За формулою: {x}',stuck:'Платіж менший за відсотки — борг не зменшується',
+ mvT:'Авто зараз',mvD:'Щоб зрозуміти, чи ти «під водою»',f_mv:'Коштує зараз',f_dep:'Дешевшає на рік',
+ exT:'Доплата до кожного платежу',exD:'Зверху до звичайних {p}',lmT:'Разовий внесок',lmD:'Одна сума в рахунок боргу',
+ kBal:'Залишилось сплатити',kBalS:'погашено {p}% · на {d}',kBalS0:'платежі почнуться {d}',uwL:'Під водою',okL:'Авто дорожче за борг',uwS:'борг більший за ціну авто',okS:'можна продати й закрити кредит',
+ kSave:'Заощадиш',kSaveS:'на відсотках з доплатою {x}',kSaveN:'додай доплату ліворуч',kEnd:'Останній платіж',earlier:'на {m} раніше',onTime:'за графіком',
+ chT:'Борг і ціна авто',lgDebt:'Борг',lgBase:'Борг без доплат',lgVal:'Ціна авто',lgUw:'Під водою',lgEq:'Авто дорожче за борг',out:'Авто дорожче за борг',
+ sumWith:'З доплатою {x}',sumNo:'Без доплат',sCross:'Авто дорожче за борг з',sCrossB:'А без доплат з',sEnd:'Останній платіж',sInt:'Ще піде на відсотки',sVal:'Авто коштуватиме',
+ now:'вже зараз',never:'після кредиту',yEnd:'Кінець {y}',yDebt:'Борг',yVal:'Авто',tDebt:'Борг',tBase:'без доплат',tVal:'Авто',tDiff:'Різниця',
+ bdT:'З чого складається ціна',totalPay:'Усього заплатиш',p1:'Перший внесок',p2:'Борг уже погашено',p3:'Відсотки вже сплачено',p4:'Борг залишився',p5:'Відсотки ще попереду',
+ tt1:'Ціна авто',tt2:'Відсотки за весь кредит',tt2x:'було б {x}',tt3:'Уже сплатив за кредитом',
+ cmT:'Скільки додавати до платежу',cmS:'Натисни на рядок — він обереться ліворуч',c1:'Додаю',c2:'Плачу',c3:'Кредит закрию',c4:'Швидше на',c5:'Заощаджу',c6:'Авто дорожче за борг з',asNow:'як зараз',
+ per52:'щотижня',per26:'кожні 2 тижні',per12:'щомісяця',y:'р.',m:'міс.',
+ mon:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'],monS:['січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'],
+ h_price:['Скільки коштує авто разом із податком.','Приклад: авто $30 000 + податок 13% = $33 900.'],
+ h_down:['Гроші, які ти віддав одразу при купівлі. На цю суму кредит менший.','Приклад: ціна $33 900, внесок $3 900 — у кредит іде $30 000.'],
+ h_fees:['Що дилер додав у кредит зверху: реєстрація, гарантія, страховка. На ці гроші теж нараховуються відсотки.','Приклад: реєстрація $60. Немає таких — залиш 0.'],
+ h_rate:['Річний відсоток з договору (APR).','Приклад: 8% з боргу $10 000 — близько $800 відсотків за перший рік.'],
+ h_term:['На скільки місяців узято кредит. Чим довший строк, тим менший платіж, але більше відсотків.','Приклад: 60 міс. = 5 років, 84 міс. = 7 років.'],
+ h_first:['Дата найпершого платежу. Від неї рахується, скільки ти вже сплатив.',''],
+ h_freq:['Як часто банк списує платіж.','Приклад: раз на 2 тижні — це 26 платежів на рік.'],
+ h_pmt:['Сума одного звичайного платежу. Рахується сама. Якщо у виписці банку інша цифра — впиши її.',''],
+ h_mv:['За скільки реально продати авто сьогодні. Подивись оголошення з тим самим роком і пробігом.','Приклад: схожі продаються за $14–16 тис. — впиши $15 000.'],
+ h_dep:['На скільки відсотків авто втрачає в ціні щороку. Зазвичай 10–20%. Не знаєш — залиш 15%.','Приклад: $20 000 при 15% через рік ≈ $17 000.'],
+ h_extra:['Скільки додати зверху до кожного платежу. Доплата повністю зменшує борг, тому відсотків набігає менше.','Приклад: платіж $300 + доплата $50 = платиш $350.'],
+ h_lump:['Одна велика сума в рахунок боргу, наприклад премія чи повернення податку. Вкажи, коли внесеш.','Приклад: $2 000 у травні.'],
+ h_kBal:['Скільки ще винен банку без майбутніх відсотків.',''],
+ h_kUw:['Чи вистачить грошей від продажу авто, щоб закрити кредит. «Під водою» — борг більший, ніж коштує авто.','Приклад: борг $20 000, авто $15 000 — під водою на $5 000.'],
+ h_kSave:['Скільки відсотків не віддаси банку завдяки доплатам.',''],
+ h_kEnd:['Коли закриєш кредит з урахуванням доплат.',''],
+ h_chart:['Синя лінія — скільки винен. Зелена — скільки коштує авто. Червона зона — борг більший за авто, зелена — авто вже дорожче за борг.','Наведи на графік, щоб побачити цифри на будь-яку дату.'],
+ h_bd:['Повна ціна авто в кредит: внесок, сам борг і відсотки банку.',''],
+ h_cmp:['Що буде, якщо додавати до кожного платежу різні суми.','Приклад: +$50 — кредит закриється раніше і відсотків буде менше.']},
+en:{title:'Car loan',subtitle:'What you owe, what goes to interest, and what extra payments do',reset:'Reset',
+ tmT:'Loan terms',tmD:'Take the numbers from your contract',f_price:'Car price',f_down:'Down payment',f_fees:'Fees in the loan',f_rate:'Rate per year',f_loan:'Loan amount',
+ f_term:'Term',mo:'mo',f_first:'First payment',f_freq:'How often you pay',fr52:'Weekly',fr26:'Every 2 weeks',fr12:'Monthly',f_pmt:'Payment',
+ autoLine:'{n} payments · last on {d}',useAuto:'Formula: {x}',stuck:'Payment is below interest — the debt never goes down',
+ mvT:'Car today',mvD:'Tells you whether you are “underwater”',f_mv:'Worth now',f_dep:'Loses per year',
+ exT:'Extra on every payment',exD:'On top of the usual {p}',lmT:'One-time payment',lmD:'A single sum toward the debt',
+ kBal:'Left to pay',kBalS:'{p}% paid off · as of {d}',kBalS0:'payments start {d}',uwL:'Underwater',okL:'Car worth more than loan',uwS:'you owe more than the car is worth',okS:'you could sell and clear the loan',
+ kSave:'You save',kSaveS:'on interest with {x} extra',kSaveN:'add an extra payment on the left',kEnd:'Last payment',earlier:'{m} earlier',onTime:'on schedule',
+ chT:'Loan vs. car value',lgDebt:'Loan',lgBase:'Loan without extra',lgVal:'Car value',lgUw:'Underwater',lgEq:'Car worth more',out:'Car worth more',
+ sumWith:'With {x} extra',sumNo:'Without extra',sCross:'Car worth more from',sCrossB:'Without extra from',sEnd:'Last payment',sInt:'Interest still to pay',sVal:'Car will be worth',
+ now:'right now',never:'after the loan',yEnd:'End of {y}',yDebt:'Loan',yVal:'Car',tDebt:'Loan',tBase:'without extra',tVal:'Car',tDiff:'Difference',
+ bdT:'What the car really costs',totalPay:'Total you pay',p1:'Down payment',p2:'Debt already paid',p3:'Interest already paid',p4:'Debt left',p5:'Interest still ahead',
+ tt1:'Car price',tt2:'Interest over the loan',tt2x:'would be {x}',tt3:'Paid on the loan so far',
+ cmT:'How much to add to each payment',cmS:'Click a row to pick it on the left',c1:'I add',c2:'I pay',c3:'Loan paid off',c4:'Faster by',c5:'I save',c6:'Car worth more from',asNow:'as now',
+ per52:'every week',per26:'every 2 weeks',per12:'every month',y:'y',m:'mo',
+ mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],monS:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+ h_price:['What the car costs including tax.','Example: car $30,000 + 13% tax = $33,900.'],
+ h_down:['Money you paid upfront. The loan is smaller by this amount.','Example: price $33,900, down $3,900 — you borrow $30,000.'],
+ h_fees:['Extras the dealer added to the loan: registration, warranty, insurance. They are charged interest too.','Example: registration $60. None? Leave 0.'],
+ h_rate:['The yearly rate from your contract (APR).','Example: 8% on $10,000 owed is about $800 of interest in the first year.'],
+ h_term:['How many months the loan runs. Longer term = smaller payment but more interest.','Example: 60 mo = 5 years, 84 mo = 7 years.'],
+ h_first:['Date of the very first payment. Used to work out how much you have already paid.',''],
+ h_freq:['How often the lender takes a payment.','Example: every 2 weeks = 26 payments a year.'],
+ h_pmt:['One regular payment. It is calculated for you — if your bank statement shows a different number, type it in.',''],
+ h_mv:['What you could really sell the car for today. Check listings with the same year and mileage.','Example: similar cars sell for $14–16k — enter $15,000.'],
+ h_dep:['How much value the car loses each year. Usually 10–20%. Not sure? Keep 15%.','Example: $20,000 at 15% is ≈ $17,000 a year later.'],
+ h_extra:['How much to add on top of every payment. All of it reduces the debt, so less interest builds up.','Example: $300 payment + $50 extra = you pay $350.'],
+ h_lump:['One larger sum toward the debt, like a bonus or tax refund. Pick when you will pay it.','Example: $2,000 in May.'],
+ h_kBal:['What you still owe the lender, not counting future interest.',''],
+ h_kUw:['Would selling the car cover the loan? “Underwater” means you owe more than the car is worth.','Example: owe $20,000, car worth $15,000 — underwater by $5,000.'],
+ h_kSave:['Interest you will not pay thanks to extra payments.',''],
+ h_kEnd:['When the loan will be paid off, counting extra payments.',''],
+ h_chart:['Blue line — what you owe. Green — what the car is worth. Red area — loan bigger than the car, green area — car already worth more.','Hover the chart to see numbers for any date.'],
+ h_bd:['The full cost of the car on credit: down payment, the loan itself, and interest.',''],
+ h_cmp:['What happens if you add different amounts to every payment.','Example: +$50 — the loan ends sooner and you pay less interest.']}
+};
+Object.assign(T.ru, {
+ cmN:'Досрочный взнос здесь не учтён — только доплаты.', f_start:'Дата покупки', f_first:'Первый платёж', f_fees:'Сборы в кредит', addFee:'Добавить сбор', feePh:'Название', feeReg:'Регистрация',
+ loanF:'цена − первый взнос + сборы', asOf:'Считаем на сегодня, {d}. Прошло {k} из {n} платежей.', asOf0:'Считаем на сегодня, {d}. Платежи ещё не начались.', asOfDone:'Считаем на сегодня, {d}. Кредит уже выплачен.',
+ firstBad:'Первый платёж раньше даты покупки — проверь даты', lmT:'Досрочный взнос', lmD:'Разовая сумма сверх графика', lmA:'Сумма', lmW:'Когда внесу',
+ spK:'Следующий платёж {d}', spP:'в долг', spI:'банку', spM:'В месяц ≈ {p} в долг и {i} банку',
+ flT:'Куда уходят деньги по годам', flS:'Сколько из платежей гасит сам долг, а сколько забирает банк', fY:'Год', fP:'В долг', fI:'Банку', fM:'В месяц в среднем', paid:'оплачено', partial:'частично',
+ tPay:'Платёж {d}', tPr:'в долг', tIn:'банку',
+ h_start:['Дата, когда подписал договор и забрал машину. С неё начинается кредит. Первый платёж ставится сам — через 2 недели или месяц, но его можно поправить.','Пример: купил 1 марта, платишь раз в 2 недели — первый платёж 15 марта.'],
+ h_first:['Дата самого первого платежа по договору. От неё считается, сколько платежей уже прошло к сегодняшнему дню.',''],
+ h_down:['Деньги, которые ты отдал при покупке, ещё до кредита. На эту сумму кредит меньше.','Пример: цена $33 900, взнос $3 900 — в кредит идёт $30 000.'],
+ h_fees:['Сборы, которые дилер включил в кредит: регистрация, гарантия, страховка и т. п. Впиши итоговую сумму каждого сбора из договора, а не за месяц. Они один раз добавляются к сумме кредита, на них тоже идут проценты, и они расходятся по всем платежам.','Пример: регистрация $60 + гарантия $1 500 — к кредиту добавится $1 560.'],
+ h_lump:['Не путать с первым взносом. Это деньги, которые ты внесёшь позже, сверх обычных платежей, — например, премия или возврат налога. Они целиком уменьшают долг.','Пример: $2 000 в мае — долг сразу станет на $2 000 меньше.'],
+ h_flow:['В начале кредита большая часть платежа уходит банку в виде процентов, к концу почти всё гасит сам долг. Серые строки — годы, которые уже оплачены.','Пример: платёж $400 — в первый год около $150 из него забирает банк, в последний около $10.']
+});
+Object.assign(T.uk, {
+ cmN:'Дострокову суму тут не враховано — лише доплати.', f_start:'Дата купівлі', f_first:'Перший платіж', f_fees:'Збори в кредит', addFee:'Додати збір', feePh:'Назва', feeReg:'Реєстрація',
+ loanF:'ціна − перший внесок + збори', asOf:'Рахуємо на сьогодні, {d}. Минуло {k} з {n} платежів.', asOf0:'Рахуємо на сьогодні, {d}. Платежі ще не почалися.', asOfDone:'Рахуємо на сьогодні, {d}. Кредит уже сплачено.',
+ firstBad:'Перший платіж раніше за дату купівлі — перевір дати', lmT:'Дострокова сума', lmD:'Разова сума понад графік', lmA:'Сума', lmW:'Коли внесу',
+ spK:'Наступний платіж {d}', spP:'у борг', spI:'банку', spM:'На місяць ≈ {p} у борг і {i} банку',
+ flT:'Куди йдуть гроші по роках', flS:'Скільки з платежів гасить сам борг, а скільки забирає банк', fY:'Рік', fP:'У борг', fI:'Банку', fM:'На місяць у середньому', paid:'сплачено', partial:'частково',
+ tPay:'Платіж {d}', tPr:'у борг', tIn:'банку',
+ h_start:['Дата, коли підписав договір і забрав авто. З неї починається кредит. Перший платіж ставиться сам — через 2 тижні або місяць, але його можна виправити.','Приклад: купив 1 березня, платиш раз на 2 тижні — перший платіж 15 березня.'],
+ h_first:['Дата найпершого платежу за договором. Від неї рахується, скільки платежів уже минуло на сьогодні.',''],
+ h_down:['Гроші, які ти віддав при купівлі, ще до кредиту. На цю суму кредит менший.','Приклад: ціна $33 900, внесок $3 900 — у кредит іде $30 000.'],
+ h_fees:['Збори, які дилер включив у кредит: реєстрація, гарантія, страховка тощо. Впиши підсумкову суму кожного збору з договору, а не за місяць. Вони один раз додаються до суми кредиту, на них теж ідуть відсотки, і вони розходяться по всіх платежах.','Приклад: реєстрація $60 + гарантія $1 500 — до кредиту додасться $1 560.'],
+ h_lump:['Не плутати з першим внеском. Це гроші, які ти внесеш пізніше, понад звичайні платежі, — наприклад, премія чи повернення податку. Вони повністю зменшують борг.','Приклад: $2 000 у травні — борг одразу стане на $2 000 менший.'],
+ h_flow:['На початку кредиту більша частина платежу йде банку як відсотки, наприкінці майже все гасить сам борг. Сірі рядки — роки, які вже сплачено.','Приклад: платіж $400 — у перший рік близько $150 з нього забирає банк, в останній близько $10.']
+});
+Object.assign(T.en, {
+ cmN:'The prepayment is not included here — extras only.', f_start:'Purchase date', f_first:'First payment', f_fees:'Fees in the loan', addFee:'Add a fee', feePh:'Name', feeReg:'Registration',
+ loanF:'price − down payment + fees', asOf:'Calculated for today, {d}. {k} of {n} payments made.', asOf0:'Calculated for today, {d}. Payments have not started yet.', asOfDone:'Calculated for today, {d}. The loan is paid off.',
+ firstBad:'First payment is before the purchase date — check the dates', lmT:'Prepayment', lmD:'A one-time sum on top of the schedule', lmA:'Amount', lmW:'When I pay it',
+ spK:'Next payment {d}', spP:'to the loan', spI:'to the bank', spM:'Per month ≈ {p} to the loan and {i} to the bank',
+ flT:'Where the money goes, by year', flS:'How much of your payments clears the loan and how much the bank keeps', fY:'Year', fP:'To the loan', fI:'To the bank', fM:'Per month, avg', paid:'paid', partial:'partly',
+ tPay:'Payment {d}', tPr:'to the loan', tIn:'to the bank',
+ h_start:['The day you signed the contract and took the car. The loan starts here. The first payment is set automatically — 2 weeks or a month later — and you can change it.','Example: bought March 1, paying every 2 weeks — first payment March 15.'],
+ h_first:['Date of the very first payment in the contract. Used to count how many payments have been made by today.',''],
+ h_down:['Money you paid at purchase, before the loan. The loan is smaller by this amount.','Example: price $33,900, down $3,900 — you borrow $30,000.'],
+ h_fees:['Fees the dealer rolled into the loan: registration, warranty, insurance and so on. Enter the total of each fee from the contract, not a monthly amount. They are added to the loan once, are charged interest, and are spread across all payments.','Example: registration $60 + warranty $1,500 — the loan grows by $1,560.'],
+ h_lump:['Not the same as the down payment. This is money you will pay later, on top of regular payments — like a bonus or tax refund. All of it reduces the debt.','Example: $2,000 in May — the debt drops by $2,000 right away.'],
+ h_flow:['Early in the loan most of each payment goes to the bank as interest; near the end almost all of it clears the debt. Grey rows are years already paid.','Example: a $400 payment — about $150 goes to the bank in year one, about $10 in the last year.']
+});
+Object.assign(T.ru, {
+ exT2:'Доплата сверх платежей', exF0:'К платежу', exF12:'Раз в месяц', exF52:'Раз в неделю',
+ exD12:'Отдельно раз в месяц — целиком в долг', exD52:'Отдельно раз в неделю — целиком в долг', exY:'В год это {x} сверху', exPer12:'в месяц', exPer52:'в неделю',
+ c2mix:'{a} + доплата {b}', earlier2:'на {m} раньше, чем без доплат', onTime2:'как в договоре, без доплат',
+ vNow:'С сегодня', vAll:'С покупки', todayDebt:'сегодня долг', todayL:'сегодня', tBal:'остаток долга',
+ flT:'Куда уходит каждый платёж', flS:'Каждый столбик — один платёж. Синее гасит сам долг, красное забирает банк. Бледные — уже оплачены.',
+ fY:'Год', fP:'В долг за год', fI:'Банку за год', fN:'Платежей', fPer:'Один платёж в среднем',
+ bdS:'Проценты справа — доля от всех денег, которые ты отдашь за машину, а не ставка банка.', tt2y:'без доплат было бы {x} — экономия {s}',
+ ySell:'Если продать машину в конце года', yLeft:'останется после продажи', yShort:'не хватит, чтобы закрыть',
+ h_years:['Долг — сколько ещё будешь должен банку на 31 декабря. Машина — её примерная цена в этот момент. Если продать машину и закрыть кредит: зелёная сумма останется у тебя, красную придётся доложить.','Пример: долг $8 000, машина $11 000 — продашь, закроешь кредит, останется $3 000.'],
+ h_chart:['Синяя линия — сколько должен банку. Зелёная — сколько стоит машина. «С сегодня» начинает с нынешнего остатка долга, а не с цены машины. «С покупки» показывает весь кредит; цена машины в прошлом — оценка между ценой покупки и сегодняшней (пунктир).','Красная зона — долг больше цены машины, зелёная — машина уже дороже долга. Наведи на график, чтобы увидеть цифры.'],
+ h_bd:['Полная цена машины в кредит: взнос, сам долг и проценты. Ставка банка считается в год на остаток долга, поэтому за несколько лет проценты набегают в заметную долю от всей суммы.','Пример: долг $30 000 под 9% — за первый год банку уйдёт около $2 600.'],
+ h_extra:['Деньги сверх обычных платежей — целиком идут в долг, поэтому процентов набегает меньше. Можно добавлять к каждому платежу или платить отдельно раз в месяц / раз в неделю — тогда доплата засчитывается в ближайший платёж.','Пример: платёж $300 + доплата $50 к каждому = платишь $350.'],
+ h_flow:['Показывает, на что уходит каждый платёж. В начале кредита большую часть забирает банк, к концу почти всё гасит сам долг. Наведи на столбик, чтобы увидеть цифры.','Пример: платёж $400 — в первый год около $150 уходит банку, в последний около $10.']
+});
+Object.assign(T.uk, {
+ exT2:'Доплата понад платежі', exF0:'До платежу', exF12:'Раз на місяць', exF52:'Раз на тиждень',
+ exD12:'Окремо раз на місяць — повністю в борг', exD52:'Окремо раз на тиждень — повністю в борг', exY:'За рік це {x} зверху', exPer12:'на місяць', exPer52:'на тиждень',
+ c2mix:'{a} + доплата {b}', earlier2:'на {m} раніше, ніж без доплат', onTime2:'як у договорі, без доплат',
+ vNow:'З сьогодні', vAll:'З купівлі', todayDebt:'сьогодні борг', todayL:'сьогодні', tBal:'залишок боргу',
+ flT:'Куди йде кожен платіж', flS:'Кожен стовпчик — один платіж. Синє гасить сам борг, червоне забирає банк. Бліді — вже сплачені.',
+ fY:'Рік', fP:'У борг за рік', fI:'Банку за рік', fN:'Платежів', fPer:'Один платіж у середньому',
+ bdS:'Відсотки праворуч — частка від усіх грошей, які ти віддаси за авто, а не ставка банку.', tt2y:'без доплат було б {x} — економія {s}',
+ ySell:'Якщо продати авто наприкінці року', yLeft:'залишиться після продажу', yShort:'не вистачить, щоб закрити',
+ h_years:['Борг — скільки ще будеш винен банку на 31 грудня. Авто — його приблизна ціна в цей момент. Якщо продати авто й закрити кредит: зелена сума залишиться в тебе, червону доведеться докласти.','Приклад: борг $8 000, авто $11 000 — продаси, закриєш кредит, залишиться $3 000.'],
+ h_chart:['Синя лінія — скільки винен банку. Зелена — скільки коштує авто. «З сьогодні» починає з нинішнього залишку боргу, а не з ціни авто. «З купівлі» показує весь кредит; ціна авто в минулому — оцінка між ціною купівлі та сьогоднішньою (пунктир).','Червона зона — борг більший за ціну авто, зелена — авто вже дорожче за борг. Наведи на графік, щоб побачити цифри.'],
+ h_bd:['Повна ціна авто в кредит: внесок, сам борг і відсотки. Ставка банку рахується на рік на залишок боргу, тому за кілька років відсотки набігають у помітну частку від усієї суми.','Приклад: борг $30 000 під 9% — за перший рік банку піде близько $2 600.'],
+ h_extra:['Гроші понад звичайні платежі — повністю йдуть у борг, тому відсотків набігає менше. Можна додавати до кожного платежу або платити окремо раз на місяць / раз на тиждень — тоді доплата зараховується в найближчий платіж.','Приклад: платіж $300 + доплата $50 до кожного = платиш $350.'],
+ h_flow:['Показує, на що йде кожен платіж. На початку кредиту більшу частину забирає банк, наприкінці майже все гасить сам борг. Наведи на стовпчик, щоб побачити цифри.','Приклад: платіж $400 — у перший рік близько $150 іде банку, в останній близько $10.']
+});
+Object.assign(T.en, {
+ exT2:'Extra on top of payments', exF0:'Each payment', exF12:'Monthly', exF52:'Weekly',
+ exD12:'Paid separately each month — all goes to the loan', exD52:'Paid separately each week — all goes to the loan', exY:'That is {x} extra per year', exPer12:'a month', exPer52:'a week',
+ c2mix:'{a} + extra {b}', earlier2:'{m} earlier than without extra', onTime2:'as in the contract, no extra',
+ vNow:'From today', vAll:'From purchase', todayDebt:'owed today', todayL:'today', tBal:'balance left',
+ flT:'Where each payment goes', flS:'Each bar is one payment. Blue clears the loan, red goes to the bank. Faded bars are already paid.',
+ fY:'Year', fP:'To the loan, year', fI:'To the bank, year', fN:'Payments', fPer:'One payment, average',
+ bdS:'Percentages on the right are shares of all the money you pay for the car — not the bank rate.', tt2y:'without extra it would be {x} — you save {s}',
+ ySell:'If you sell the car at year end', yLeft:'left after selling', yShort:'short to clear the loan',
+ h_years:['Loan — what you will still owe on December 31. Car — its approximate value then. If you sell and clear the loan: the green amount stays with you, the red amount you would have to add.','Example: owe $8,000, car worth $11,000 — sell, clear the loan, keep $3,000.'],
+ h_chart:['Blue line — what you owe. Green — what the car is worth. “From today” starts at today’s balance, not the car price. “From purchase” shows the whole loan; past car value is an estimate between purchase price and today’s value (dashed).','Red area — loan bigger than the car, green area — car worth more. Hover the chart to see numbers.'],
+ h_bd:['The full cost of the car on credit: down payment, the loan itself and interest. The bank rate is per year on the remaining balance, so over several years interest adds up to a noticeable share.','Example: $30,000 owed at 9% — about $2,600 goes to the bank in year one.'],
+ h_extra:['Money on top of regular payments — all of it reduces the debt, so less interest builds up. Add it to every payment or pay separately monthly / weekly — then it is credited at the next payment.','Example: $300 payment + $50 extra on each = you pay $350.'],
+ h_flow:['Shows what each payment is spent on. Early in the loan the bank takes most of it; near the end almost all of it clears the debt. Hover a bar to see numbers.','Example: a $400 payment — about $150 goes to the bank in year one, about $10 in the last.']
+});
+Object.assign(T.ru, {
+ mnRes:'Итоги', mnSet:'Параметры', gCar:'Сама машина + сборы', gInt:'Сверху — проценты банку',
+ intWhy:'{p}% от суммы кредита: {r}% в год × ~{y} г. на средний долг ≈ {b}',
+ bdS:'Проценты в карточках — доля от всей суммы, которую ты отдашь за машину. Ставка банка — другое: она начисляется каждый год на остаток долга, а он постепенно уменьшается.',
+ flS:'Каждый столбик — один платёж. Синее гасит сам долг, красное забирает банк. Бледные — уже оплачены. Переключи на %, чтобы видеть доли.'
+});
+Object.assign(T.uk, {
+ mnRes:'Підсумки', mnSet:'Параметри', gCar:'Саме авто + збори', gInt:'Зверху — відсотки банку',
+ intWhy:'{p}% від суми кредиту: {r}% на рік × ~{y} р. на середній борг ≈ {b}',
+ bdS:'Відсотки в картках — частка від усієї суми, яку ти віддаси за авто. Ставка банку — інше: вона нараховується щороку на залишок боргу, а він поступово зменшується.',
+ flS:'Кожен стовпчик — один платіж. Синє гасить сам борг, червоне забирає банк. Бліді — вже сплачені. Перемкни на %, щоб бачити частки.'
+});
+Object.assign(T.en, {
+ mnRes:'Results', mnSet:'Settings', gCar:'The car itself + fees', gInt:'On top — interest to the bank',
+ intWhy:'{p}% of the loan: {r}% a year × ~{y} yrs on an average balance of ≈ {b}',
+ bdS:'Percentages on the cards are shares of all the money you pay for the car. The bank rate is different: it is charged each year on the remaining balance, which keeps shrinking.',
+ flS:'Each bar is one payment. Blue clears the loan, red goes to the bank. Faded bars are already paid. Switch to % to see the shares.'
+});
+Object.assign(T.ru, {
+ mLoan:'Кредит', mTi:'Трейд-ин',
+ tiCarT:'Твоя машина сейчас', tiCarD:'Сколько должен и сколько за неё дадут',
+ f_tOwed:'Остаток долга', f_tOffer:'Дадут за машину', tiAuto:'Долг взят из вкладки «Кредит», цена — из «Машина сейчас».', tiUseAuto:'взять долг из «Кредита»: {x}', tiUseMv:'взять цену из «Кредита»: {x}',
+ tiNewT:'Новая машина', tiNewD:'Цена у дилера до налога', f_tPrice:'Цена новой', f_tFees:'Сборы дилера', f_tTax:'Налог (HST)', f_tDown:'Наличными сверху',
+ tiCredit:'Налог только с разницы: цена минус трейд-ин (так в Онтарио при обмене у дилера)',
+ tiLoanT:'Новый кредит', tiLoanD:'Условия, которые предлагает дилер', f_tDep:'Новая дешевеет в год',
+ k_tFin:'Новый кредит', k_tFinS:'из них {x} — минус за старую машину', k_tFinS0:'старый долг закрыт полностью',
+ k_tPmt:'Новый платёж', k_tPmtS:'сейчас {x}',
+ k_tNeg:'Переносишь в новый кредит', k_tNegS:'долг больше, чем дают за машину', k_tPos:'Остаётся в плюс', k_tPosS:'идёт как первый взнос',
+ k_tInt:'Проценты по новому', k_tIntS:'за {y}, до {d}',
+ wfT:'Из чего складывается новый кредит',
+ wfPrice:'Цена новой машины', wfFees:'Сборы дилера', wfTax:'Налог {p}%', wfTaxS:'считается с {b}', wfTaxSave:'трейд-ин экономит на налоге {x}',
+ wfNeg:'Минус за старую машину', wfNegS:'долг {o} − дадут {v}', wfPos:'Плюс за старую машину', wfPosS:'дадут {v} − долг {o}', wfDown:'Наличными', wfTot:'Новый кредит',
+ whT:'Сейчас или подождать', whS:'Если менять позже, долг меньше, но и за машину дадут меньше. Новая машина — по той же цене.',
+ wh1:'Когда', wh2:'Долг по старому', wh3:'Дадут за машину', wh4:'Переносишь', wh5:'Новый кредит', wh6:'Платёж', wh7:'Заплатишь по старому до этого',
+ whNow:'Сейчас', whM:'через {m}', whX:'машина дороже долга', whPlus:'в плюс {x}',
+ kcT:'Оставить или поменять', kcKeep:'Оставить свою', kcSwap:'Поменять сейчас',
+ kcPay:'Платёж', kcEnd:'Последний платёж', kcInt:'Ещё уйдёт на проценты', kcAll:'Всего ещё заплатишь', kcVal:'Машина в конце будет стоить', kcCross:'Машина дороже долга', kcNever:'не успеет',
+ kcNote:'Машины разные, поэтому сравниваются только деньги. Новая обычно с гарантией, но в первые годы дешевеет быстрее.',
+ tiAssume:'Расчёт примерный: дилер может посчитать иначе. Перед сделкой спроси точный payout у банка и итоговую сумму кредита у дилера.',
+ h_tOwed:['Сколько ещё должен по нынешнему кредиту. Берётся из вкладки «Кредит»; можно вписать точную сумму досрочного закрытия (payout) из банка.','Пример: банк пишет «payout $20 350» — впиши её.'],
+ h_tOffer:['Сколько дилер даёт за твою машину при обмене. Обычно меньше, чем при частной продаже.','Пример: оценка $14 000, дилер предлагает $12 500.'],
+ h_tTax:['В Онтарио HST 13%. При обмене у дилера налог обычно берут не с полной цены, а с разницы: цена новой минус цена трейд-ина.','Пример: новая $40 000, трейд-ин $15 000 — налог с $25 000, это $3 250 вместо $5 200.'],
+ h_tFees:['Админ-сбор, доставка, подготовка и прочее, что дилер добавляет к цене. Налог на них тоже идёт.','Пример: admin fee $699 + доставка $2 000.'],
+ h_tNeg:['Если должен больше, чем дают за машину, разница не исчезает: её добавляют к новому кредиту, и на неё тоже идут проценты.','Пример: должен $20 000, дают $15 000 — $5 000 переходят в новый кредит.'],
+ h_when:['Как меняется картина, если менять машину позже. Каждый месяц долг уменьшается, но и машина дешевеет. Последняя колонка — сколько успеешь заплатить по старому кредиту до обмена.','Пример: через год долг меньше на $6 000, машина дешевле на $2 000 — переносишь на $4 000 меньше.']
+});
+Object.assign(T.uk, {
+ mLoan:'Кредит', mTi:'Трейд-ін',
+ tiCarT:'Твоє авто зараз', tiCarD:'Скільки винен і скільки за нього дадуть',
+ f_tOwed:'Залишок боргу', f_tOffer:'Дадуть за авто', tiAuto:'Борг узято з вкладки «Кредит», ціну — з «Авто зараз».', tiUseAuto:'взяти борг із «Кредиту»: {x}', tiUseMv:'взяти ціну з «Кредиту»: {x}',
+ tiNewT:'Нове авто', tiNewD:'Ціна в дилера до податку', f_tPrice:'Ціна нового', f_tFees:'Збори дилера', f_tTax:'Податок (HST)', f_tDown:'Готівкою зверху',
+ tiCredit:'Податок лише з різниці: ціна мінус трейд-ін (так в Онтаріо при обміні в дилера)',
+ tiLoanT:'Новий кредит', tiLoanD:'Умови, які пропонує дилер', f_tDep:'Нове дешевшає на рік',
+ k_tFin:'Новий кредит', k_tFinS:'з них {x} — мінус за старе авто', k_tFinS0:'старий борг закрито повністю',
+ k_tPmt:'Новий платіж', k_tPmtS:'зараз {x}',
+ k_tNeg:'Переносиш у новий кредит', k_tNegS:'борг більший, ніж дають за авто', k_tPos:'Лишається в плюс', k_tPosS:'йде як перший внесок',
+ k_tInt:'Відсотки за новим', k_tIntS:'за {y}, до {d}',
+ wfT:'З чого складається новий кредит',
+ wfPrice:'Ціна нового авто', wfFees:'Збори дилера', wfTax:'Податок {p}%', wfTaxS:'рахується з {b}', wfTaxSave:'трейд-ін економить на податку {x}',
+ wfNeg:'Мінус за старе авто', wfNegS:'борг {o} − дадуть {v}', wfPos:'Плюс за старе авто', wfPosS:'дадуть {v} − борг {o}', wfDown:'Готівкою', wfTot:'Новий кредит',
+ whT:'Зараз чи почекати', whS:'Якщо міняти пізніше, борг менший, але й за авто дадуть менше. Нове авто — за тією ж ціною.',
+ wh1:'Коли', wh2:'Борг за старим', wh3:'Дадуть за авто', wh4:'Переносиш', wh5:'Новий кредит', wh6:'Платіж', wh7:'Заплатиш за старим до цього',
+ whNow:'Зараз', whM:'через {m}', whX:'авто дорожче за борг', whPlus:'у плюс {x}',
+ kcT:'Залишити чи поміняти', kcKeep:'Залишити своє', kcSwap:'Поміняти зараз',
+ kcPay:'Платіж', kcEnd:'Останній платіж', kcInt:'Ще піде на відсотки', kcAll:'Усього ще заплатиш', kcVal:'Авто наприкінці коштуватиме', kcCross:'Авто дорожче за борг', kcNever:'не встигне',
+ kcNote:'Авто різні, тому порівнюються лише гроші. Нове зазвичай з гарантією, але в перші роки дешевшає швидше.',
+ tiAssume:'Розрахунок приблизний: дилер може порахувати інакше. Перед угодою спитай точний payout у банку і підсумкову суму кредиту в дилера.',
+ h_tOwed:['Скільки ще винен за нинішнім кредитом. Береться з вкладки «Кредит»; можна вписати точну суму дострокового закриття (payout) з банку.','Приклад: банк пише «payout $20 350» — впиши її.'],
+ h_tOffer:['Скільки дилер дає за твоє авто при обміні. Зазвичай менше, ніж при приватному продажу.','Приклад: оцінка $14 000, дилер пропонує $12 500.'],
+ h_tTax:['В Онтаріо HST 13%. При обміні в дилера податок зазвичай беруть не з повної ціни, а з різниці: ціна нового мінус ціна трейд-іну.','Приклад: нове $40 000, трейд-ін $15 000 — податок з $25 000, це $3 250 замість $5 200.'],
+ h_tFees:['Адмін-збір, доставка, підготовка та інше, що дилер додає до ціни. Податок на них теж іде.','Приклад: admin fee $699 + доставка $2 000.'],
+ h_tNeg:['Якщо винен більше, ніж дають за авто, різниця не зникає: її додають до нового кредиту, і на неї теж ідуть відсотки.','Приклад: винен $20 000, дають $15 000 — $5 000 переходять у новий кредит.'],
+ h_when:['Як змінюється картина, якщо міняти авто пізніше. Щомісяця борг меншає, але й авто дешевшає. Остання колонка — скільки встигнеш заплатити за старим кредитом до обміну.','Приклад: через рік борг менший на $6 000, авто дешевше на $2 000 — переносиш на $4 000 менше.']
+});
+Object.assign(T.en, {
+ mLoan:'Loan', mTi:'Trade-in',
+ tiCarT:'Your car now', tiCarD:'What you owe and what they will give for it',
+ f_tOwed:'Loan balance', f_tOffer:'Trade-in offer', tiAuto:'Balance comes from the Loan tab, value from “Car now”.', tiUseAuto:'use balance from Loan: {x}', tiUseMv:'use value from Loan: {x}',
+ tiNewT:'New car', tiNewD:'Dealer price before tax', f_tPrice:'New car price', f_tFees:'Dealer fees', f_tTax:'Tax (HST)', f_tDown:'Cash down',
+ tiCredit:'Tax only on the difference: price minus trade-in (as in Ontario when trading in at a dealer)',
+ tiLoanT:'New loan', tiLoanD:'Terms the dealer offers', f_tDep:'New car loses per year',
+ k_tFin:'New loan', k_tFinS:'{x} of it is negative equity', k_tFinS0:'old loan fully paid off',
+ k_tPmt:'New payment', k_tPmtS:'now {x}',
+ k_tNeg:'Rolled into the new loan', k_tNegS:'you owe more than the offer', k_tPos:'Equity left', k_tPosS:'counts as a down payment',
+ k_tInt:'Interest on the new loan', k_tIntS:'over {y}, until {d}',
+ wfT:'What the new loan is made of',
+ wfPrice:'New car price', wfFees:'Dealer fees', wfTax:'Tax {p}%', wfTaxS:'charged on {b}', wfTaxSave:'the trade-in saves {x} in tax',
+ wfNeg:'Negative equity from the old car', wfNegS:'owe {o} − offer {v}', wfPos:'Equity from the old car', wfPosS:'offer {v} − owe {o}', wfDown:'Cash down', wfTot:'New loan',
+ whT:'Now or later', whS:'Trading in later: you owe less, but the car is worth less too. The new car is assumed to cost the same.',
+ wh1:'When', wh2:'Old loan balance', wh3:'Trade-in offer', wh4:'Rolled over', wh5:'New loan', wh6:'Payment', wh7:'Paid on the old loan until then',
+ whNow:'Now', whM:'in {m}', whX:'car worth more than loan', whPlus:'equity {x}',
+ kcT:'Keep or swap', kcKeep:'Keep yours', kcSwap:'Swap now',
+ kcPay:'Payment', kcEnd:'Last payment', kcInt:'Interest still to pay', kcAll:'Total still to pay', kcVal:'Car worth at the end', kcCross:'Car worth more than loan', kcNever:'not before payoff',
+ kcNote:'Different cars, so only the money is compared. A new car usually has a warranty but loses value faster in the first years.',
+ tiAssume:'This is an estimate: the dealer may calculate differently. Before signing, get the exact payout from your bank and the final amount financed from the dealer.',
+ h_tOwed:['What you still owe on the current loan. Taken from the Loan tab; you can enter the exact payout amount from your bank.','Example: the bank quotes a payout of $20,350 — enter that.'],
+ h_tOffer:['What the dealer gives for your car in a trade. Usually less than a private sale.','Example: valued at $14,000, dealer offers $12,500.'],
+ h_tTax:['Ontario HST is 13%. When you trade in at a dealer, tax is usually charged on the difference: new price minus the trade-in.','Example: new $40,000, trade-in $15,000 — tax on $25,000, that is $3,250 instead of $5,200.'],
+ h_tFees:['Admin fee, freight, PDI and anything else the dealer adds to the price. Tax applies to them too.','Example: $699 admin fee + $2,000 freight.'],
+ h_tNeg:['If you owe more than the offer, the difference does not disappear: it is added to the new loan and you pay interest on it too.','Example: owe $20,000, offered $15,000 — $5,000 moves into the new loan.'],
+ h_when:['How things change if you trade in later. Each month you owe less, but the car is worth less too. The last column is what you pay on the old loan before the trade.','Example: a year later you owe $6,000 less and the car is worth $2,000 less — you roll over $4,000 less.']
+});
+Object.assign(T.ru, {
+ tcT:'Долг и цена новой машины', tcVal:'Цена новой машины', tcStart:'новый долг',
+ h_tc:['Синяя линия — сколько будешь должен по новому кредиту. Зелёная — сколько стоит новая машина: она дешевеет каждый год на указанный процент.','Красная зона — долг больше цены машины. Чем больше переносишь со старой машины, тем дольше эта зона.'],
+ tdT:'Во что обойдётся новая машина', tdS:'Проценты в карточках — доля от всей суммы, а не ставка банка.', tdTot:'Всего обойдётся',
+ tdPrice:'Цена машины', tdTax:'Налог', tdInt:'Проценты банку', tdG1:'Сама машина с налогом', tdG2:'Сверху',
+ tdHow:'Чем платишь:', tdEq:'плюс за старую машину {x}', tdDown:'наличными {x}', tdLoan:'платежи {n} × {p} = {x}',
+ h_td:['Полная цена новой машины: цена, сборы и налог, плюс то, что переносишь со старой машины, и проценты по новому кредиту.','Пример: машина $40 000 + налог $3 250 + минус со старой $5 000 + проценты $12 000 = $60 250.']
+});
+Object.assign(T.uk, {
+ tcT:'Борг і ціна нового авто', tcVal:'Ціна нового авто', tcStart:'новий борг',
+ h_tc:['Синя лінія — скільки будеш винен за новим кредитом. Зелена — скільки коштує нове авто: воно дешевшає щороку на вказаний відсоток.','Червона зона — борг більший за ціну авто. Що більше переносиш зі старого авто, то довша ця зона.'],
+ tdT:'У що обійдеться нове авто', tdS:'Відсотки в картках — частка від усієї суми, а не ставка банку.', tdTot:'Усього обійдеться',
+ tdPrice:'Ціна авто', tdTax:'Податок', tdInt:'Відсотки банку', tdG1:'Саме авто з податком', tdG2:'Зверху',
+ tdHow:'Чим платиш:', tdEq:'плюс за старе авто {x}', tdDown:'готівкою {x}', tdLoan:'платежі {n} × {p} = {x}',
+ h_td:['Повна ціна нового авто: ціна, збори й податок, плюс те, що переносиш зі старого авто, і відсотки за новим кредитом.','Приклад: авто $40 000 + податок $3 250 + мінус зі старого $5 000 + відсотки $12 000 = $60 250.']
+});
+Object.assign(T.en, {
+ tcT:'Loan and new car value', tcVal:'New car value', tcStart:'new loan',
+ h_tc:['Blue line — what you will owe on the new loan. Green — what the new car is worth; it loses the set percentage every year.','Red area — loan bigger than the car. The more you roll over from the old car, the longer it lasts.'],
+ tdT:'What the new car really costs', tdS:'Percentages on the cards are shares of the total, not the bank rate.', tdTot:'Total cost',
+ tdPrice:'Car price', tdTax:'Tax', tdInt:'Interest to the bank', tdG1:'The car itself with tax', tdG2:'On top',
+ tdHow:'How you pay:', tdEq:'equity from the old car {x}', tdDown:'cash {x}', tdLoan:'payments {n} × {p} = {x}',
+ h_td:['The full cost of the new car: price, fees and tax, plus what you roll over from the old car and the interest on the new loan.','Example: car $40,000 + tax $3,250 + old negative equity $5,000 + interest $12,000 = $60,250.']
+});
+const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+let lang = store.get('al.lang') || 'ru', theme = store.get('al.theme') || 'light';
+const L = k => T[lang][k];
+const fill = (s,o) => s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+
+/* =================== helpers =================== */
+const $ = id => document.getElementById(id);
+const money = (n,d=0) => (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dstr = d => lang==='en' ? `${L('mon')[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}` : `${d.getDate()} ${L('mon')[d.getMonth()]} ${d.getFullYear()}`;
+const mstr = d => `${L('monS')[d.getMonth()]} ${d.getFullYear()}`;
+const months = (a,b) => Math.round((b-a)/(30.44*864e5));
+const dur = m => { if (m<=0) return '—'; const y=Math.floor(m/12), r=m%12; return [y?`${y} ${L('y')}`:'', r?`${r} ${L('m')}`:''].filter(Boolean).join(' '); };
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v>0 ? v : 0; };
+
+/* =================== state =================== */
+const st = { perYear:26, pmtAuto:false, extra:50, lumpDate:null, exF:0, view:'now', flPct:false };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const DEL_IC = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+function feeRow(name, amt, key){
+  const d = document.createElement('div'); d.className = 'fee';
+  d.innerHTML = `<div class="field"><input class="fname" type="text" maxlength="40"></div><div class="field"><span>$</span><input class="famt" type="number" step="10" min="0" inputmode="decimal"></div><button class="del" type="button" aria-label="remove">${DEL_IC}</button>`;
+  const n = d.querySelector('.fname'); n.placeholder = L('feePh'); n.value = name || ''; if (key) n.dataset.key = key;
+  d.querySelector('.famt').value = amt ?? '';
+  return d;
+}
+function loadDefaults(){
+  for (const k of ['start','price','down','rate','term','first','pmt','mv','dep','lump']) $(k).value = DEFAULTS[k];
+  $('feeList').replaceChildren(...DEFAULTS.fees.map(f => feeRow(L(f.key), f.a, f.key)));
+  st.perYear = DEFAULTS.perYear; st.pmtAuto = false; st.extra = DEFAULTS.extra; st.exF = 0;
+  st.lumpDate = new Date(TODAY.getFullYear() + (TODAY >= new Date(TODAY.getFullYear(),4,1,12) ? 1 : 0), 4, 1, 12);
+  $('lumpDate').value = iso(st.lumpDate); $('lumpDate').min = iso(TODAY);
+  $('extra').value = st.extra;
+}
+// first payment one period after purchase
+function firstFromStart(){
+  if (!$('start').value) return;
+  const s = new Date($('start').value+'T12:00');
+  const f = Core.payDate(s, st.perYear, 1);
+  $('first').value = iso(f);
+}
+function readCfg(){
+  const price = num('price'), down = Math.min(num('down'), price);
+  const fees = [...document.querySelectorAll('#feeList .famt')].reduce((s,i) => { const v = parseFloat(i.value); return s + (isFinite(v) && v>0 ? v : 0); }, 0);
+  const start = $('start').value ? new Date($('start').value+'T12:00') : null;
+  const cfg = { price, down, fees, start, principal: Math.max(0, price - down + fees), rate: num('rate'), term: Math.max(1, num('term')||1), perYear: st.perYear,
+    first: $('first').value ? new Date($('first').value+'T12:00') : (start || new Date(TODAY)) };
+  cfg.n = Core.nPayments(cfg.term, cfg.perYear);
+  cfg.auto = Core.annuity(cfg.principal, cfg.rate, cfg.perYear, cfg.n);
+  if (st.pmtAuto || !(parseFloat($('pmt').value)>0)){ st.pmtAuto = true; if (document.activeElement!==$('pmt')) $('pmt').value = cfg.auto.toFixed(2); }
+  cfg.pmt = parseFloat($('pmt').value) > 0 ? parseFloat($('pmt').value) : cfg.auto;
+  return cfg;
+}
+
+/* =================== tooltip: one node on <body>, above everything =================== */
+const tip = $('tip');
+function placeTip(x, y, below){
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let left = Math.max(8, Math.min(x - tw/2, innerWidth - tw - 8));
+  let top = y - th - 10; if (top < 8) top = below + 10;
+  tip.style.transform = `translate(${left}px,${top}px)`;
+}
+function showTip(el){
+  const h = L(el.dataset.h); if (!h) return;
+  tip.innerHTML = `${h[0]}${h[1]?`<span class="ex">${h[1]}</span>`:''}`;
+  tip.classList.add('show');
+  const r = el.getBoundingClientRect(); placeTip(r.left + r.width/2, r.top, r.bottom);
+}
+const hideTip = () => tip.classList.remove('show');
+document.addEventListener('mouseover', e => { const q = e.target.closest('.q'); if (q) showTip(q); });
+document.addEventListener('mouseout', e => { if (e.target.closest('.q')) hideTip(); });
+document.addEventListener('focusin', e => { const q = e.target.closest('.q'); if (q) showTip(q); });
+document.addEventListener('focusout', e => { if (e.target.closest('.q')) hideTip(); });
+addEventListener('scroll', hideTip, {passive:true, capture:true});
+
+/* =================== static text =================== */
+function applyStatic(){
+  document.documentElement.lang = lang; document.documentElement.dataset.theme = theme;
+  document.querySelectorAll('[data-i]').forEach(el => el.textContent = L(el.dataset.i));
+  document.querySelectorAll('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.l===lang));
+  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.t===theme));
+  document.title = L('title');
+  document.querySelectorAll('#feeList .fname').forEach(n => { n.placeholder = L('feePh'); if (n.dataset.key) n.value = L(n.dataset.key); });
+}
+
+/* =================== render (batched to one frame) =================== */
+let queued = false;
+const schedule = () => { if (!queued){ queued = true; requestAnimationFrame(() => { queued = false; render(); }); } };
+
+function render(){
+  const cfg = readCfg();
+  const mv = num('mv'), dep = Math.min(90, num('dep')), extra = st.extra, lump = num('lump'), lumpDate = st.lumpDate;
+  const exF = st.exF, base = Core.simulate(cfg, 0, 0, null, TODAY), cur = Core.simulate(cfg, extra, lump, lumpDate, TODAY, exF), has = extra>0 || lump>0;
+  const exTxt = x => '+' + money(x) + (exF ? ' ' + L('exPer'+exF) : '');
+  const cv = d => Core.carValue(mv, dep, d, TODAY);
+  const cTxt = c => c==='now' ? L('now') : (c ? mstr(c) : L('never'));
+
+  $('loanAmt').textContent = money(cfg.principal, 2);
+  $('feeSum').textContent = money(cfg.fees, 2);
+  const nPast = base.past.length, nAll = base.rows.length;
+  $('asOf').innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>${
+    !nPast ? fill(L('asOf0'), {d: dstr(TODAY)}) : (!base.fut.length && !base.stuck) ? fill(L('asOfDone'), {d: dstr(TODAY)}) : fill(L('asOf'), {d: dstr(TODAY), k: nPast, n: nAll})}</span>`;
+  document.querySelectorAll('#freq button').forEach(b => b.classList.toggle('on', +b.dataset.f===cfg.perYear));
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', +c.dataset.v===extra));
+  document.querySelectorAll('#exF button').forEach(b => b.classList.toggle('on', +b.dataset.x===exF));
+  $('exD').textContent = exF ? L('exD'+exF) : fill(L('exD'), {p: money(cfg.pmt,2)});
+  $('exY').innerHTML = extra > 0 ? fill(L('exY'), {x: `<b>${money(extra*(exF||cfg.perYear))}</b>`}) : '';
+  $('autoLine').innerHTML = (cfg.start && cfg.first < cfg.start ? `<span class="neg">${L('firstBad')}</span><br>` : '') + (base.stuck ? `<span class="neg">${L('stuck')}</span>` : fill(L('autoLine'), {n: cfg.n, d: dstr(Core.payDate(cfg.first,cfg.perYear,cfg.n-1))})) +
+    (Math.abs(cfg.pmt-cfg.auto) > 0.005 ? ` · <a id="useAuto">${fill(L('useAuto'),{x:money(cfg.auto,2)})}</a>` : '');
+  const ua = $('useAuto'); if (ua) ua.onclick = () => { st.pmtAuto = true; $('pmt').value = ''; schedule(); };
+
+  // KPIs
+  const paidPct = cfg.principal ? Math.max(0, Math.round((1 - base.balNow/cfg.principal)*100)) : 100;
+  $('kBal').textContent = money(base.balNow);
+  $('kBalS').textContent = base.lastPaid ? fill(L('kBalS'), {p: paidPct, d: dstr(base.lastPaid)}) : fill(L('kBalS0'), {d: dstr(cfg.first)});
+  $('kBalM').style.width = paidPct + '%';
+  const uw = base.balNow - mv;
+  $('kUwL').textContent = uw>0 ? L('uwL') : L('okL');
+  $('kUwIc').setAttribute('stroke', uw>0 ? 'var(--coral)' : 'var(--mint)');
+  $('kUw').textContent = money(Math.abs(uw)); $('kUw').className = 'v n ' + (uw>0 ? 'neg' : 'pos');
+  $('kUwS').textContent = uw>0 ? L('uwS') : L('okS');
+  $('kSave').textContent = money(Math.max(0, base.futInt - cur.futInt));
+  $('kSaveS').textContent = has ? fill(L('kSaveS'), {x: exTxt(extra) + (lump ? ' + '+money(lump) : '')}) : L('kSaveN');
+  $('kEnd').textContent = cur.stuck ? '—' : mstr(cur.end);
+  const e = months(cur.end, base.end);
+  $('kEndS').innerHTML = e>0 ? `<span class="pill">▲ ${fill(L('earlier2'), {m: dur(e)})}</span>` : L('onTime2');
+
+  // summary
+  const cx = Core.crossDate(cur, mv, dep, TODAY), cb = Core.crossDate(base, mv, dep, TODAY);
+  $('sumT').textContent = has ? fill(L('sumWith'), {x: exTxt(extra)}) : L('sumNo');
+  $('sCross').textContent = cTxt(cx); $('sCrossB').textContent = cTxt(cb);
+  $('sEnd').textContent = cur.stuck ? '—' : dstr(cur.end); $('sInt').textContent = money(cur.futInt);
+  $('sVal').textContent = '≈ ' + money(cv(cur.end));
+
+  // next payment split: principal vs interest
+  const nx0 = cur.fut.find(r => !r.stuck && r.pay > 0);
+  const nx = nx0 && {...nx0, pay: Math.min(nx0.pay, cfg.pmt + (exF ? 0 : extra))};
+  if (nx && nx.pay > nx.interest){
+    const pr = nx.pay - nx.interest, k12 = cfg.perYear/12;
+    $('split').innerHTML = `<div class="k">${fill(L('spK'), {d: dstr(nx.date)})} · <b class="n">${money(nx.pay,2)}</b></div>
+      <div class="sbar"><i style="width:${pr/nx.pay*100}%;background:var(--blue)"></i><i style="width:${nx.interest/nx.pay*100}%;background:var(--coral)"></i></div>
+      <div class="slg n"><span class="cb"><b>${money(pr,2)}</b> ${L('spP')}</span><span class="cc"><b>${money(nx.interest,2)}</b> ${L('spI')}</span></div>
+      <div class="m">${fill(L('spM'), {p: money(pr*k12), i: money(nx.interest*k12)})}</div>`;
+  } else $('split').innerHTML = '';
+
+  // where the money goes: one bar per payment + per-year table (per-payment averages)
+  drawFlow(cfg, cur);
+  const byY = new Map();
+  for (const r of cur.rows){ if (r.stuck || r.pay <= 0) continue; const y = r.date.getFullYear(); const o = byY.get(y) || {p:0, i:0, n:0, past:0, fut:0, pa:0};
+    o.p += r.pay - r.interest; o.pa += r.pay - r.interest - (r.lump ? Math.min(lump, r.pay - r.interest) : 0); o.i += r.interest; o.n++; r.future ? o.fut++ : o.past++; byY.set(y, o); }
+  $('flow').innerHTML = [...byY].map(([y,o]) => { const tag = !o.fut ? L('paid') : (o.past ? L('partial') : ''), sp = Math.round(o.p/(o.p+o.i)*100);
+    return `<div class="fr ${!o.fut?'past':''}"><span class="y">${y}${tag?`<small>${tag}</small>`:''}</span>
+      <span class="cb">${money(o.p)}<small class="pc">${sp}%</small></span><span class="cc">${money(o.i)}<small class="pc">${100-sp}%</small></span><span>${o.n}</span>
+      <span class="m"><span class="cb">${money(o.pa/o.n)}</span> ${L('tPr')} + <span class="cc">${money(o.i/o.n)}</span> ${L('tIn')}</span></div>`; }).join('');
+
+  // year cards
+  let yh = '';
+  const endY = Math.min(cur.end.getFullYear(), TODAY.getFullYear()+12);
+  for (let y = TODAY.getFullYear() + (TODAY.getMonth()>=11 ? 1 : 0); y <= endY; y++){
+    const d = new Date(y,11,31,12);
+    const last = cur.rows.filter(r => r.date <= d).pop();
+    const bal = d >= cur.end && !cur.stuck ? 0 : (last ? last.bal : cur.balNow), val = cv(d), gap = val - bal;
+    const share = val+bal ? Math.round(val/(val+bal)*100) : 100;
+    yh += `<div class="yr"><div class="y">${fill(L('yEnd'),{y})}</div>
+      <div class="r"><span>${L('yDebt')}</span><b class="n">${money(bal)}</b></div><div class="r"><span>${L('yVal')}</span><b class="n">${money(val)}</b></div>
+      <div class="g n ${gap>=0?'pos':'neg'}"><small>${gap>=0?L('yLeft'):L('yShort')}</small>${gap>=0?'+':'−'}${money(Math.abs(gap))}</div>
+      <div class="meter"><div style="width:${share}%;background:${gap>=0?'var(--mint)':'var(--coral)'}"></div></div></div>`;
+  }
+  $('years').innerHTML = yh;
+
+  // breakdown
+  // grouped: the car itself (down + loan) first, then interest on top
+  const parts = [
+    ['p1', 'var(--slate)', cfg.down], ['p2', 'var(--mint)', cur.paidPrinc], ['p4', 'var(--blue)', cur.balNow],
+    ['p3', 'var(--coral)', cur.paidInt], ['p5', 'var(--sun)', cur.futInt]];
+  const tot = parts.reduce((s,p) => s + Math.max(0,p[2]), 0) || 1;
+  drawDonut(parts, tot);
+  $('dTot').textContent = money(tot);
+  const pc = v => Math.round(v/tot*100) + '%';
+  const li = p => `<div class="li"><div class="dot" style="background:${p[1]}"></div><div><div class="k">${L(p[0])}</div><div class="v n">${money(p[2])}</div></div><div class="p">${pc(p[2])}</div></div>`;
+  const grp = (k, ps) => { const s = ps.reduce((a,p) => a + Math.max(0,p[2]), 0);
+    return `<div class="bgrp"><div class="bgh">${L(k)}<b>${money(s)} <span>· ${pc(s)}</span></b></div><div class="lgrid">${ps.map(li).join('')}</div></div>`; };
+  $('lgrid').innerHTML = grp('gCar', parts.slice(0,3)) + grp('gInt', parts.slice(3));
+  const allInt = cur.paidInt + cur.futInt, baseInt = base.paidInt + base.futInt;
+  // why interest looks big next to the rate: rate × years × average balance
+  const sD = cfg.start && cfg.start <= cfg.first ? cfg.start : Core.payDate(cfg.first, cfg.perYear, -1);
+  const yrs = cur.stuck ? 0 : (cur.end - sD)/(365.25*864e5);
+  const why = cfg.principal > 0 && cfg.rate > 0 && yrs > 0.1 ? fill(L('intWhy'), {p: Math.round(allInt/cfg.principal*100), r: cfg.rate.toLocaleString(lang==='en'?'en-US':'ru-RU'), y: (+yrs.toFixed(1)).toLocaleString(lang==='en'?'en-US':'ru-RU'), b: money(allInt/(cfg.rate/100*yrs))}) : '';
+  $('totals').innerHTML = `<div class="tot"><div class="k">${L('tt1')}</div><div class="v n">${money(cfg.price)}</div></div>
+    ${cfg.fees>0 ? `<div class="tot"><div class="k">${L('f_fees')}</div><div class="v n">${money(cfg.fees)}</div></div>` : ''}
+    <div class="tot"><div class="k">${L('tt2')}</div><div class="v n">${money(allInt)}</div>${why ? `<div class="x" style="color:var(--mute)">${why}</div>` : ''}${has && baseInt-allInt>0.5 ? `<div class="x pos">${fill(L('tt2y'),{x:money(baseInt), s:money(baseInt-allInt)})}</div>` : ''}</div>
+    <div class="tot"><div class="k">${L('tt3')}</div><div class="v n">${money(cur.paidInt + cur.paidPrinc)}</div></div>`;
+
+  // comparison
+  $('c2s').textContent = exF ? fill(L('c2mix'), {a: L('per'+cfg.perYear), b: L('per'+exF)}) : L('per'+cfg.perYear);
+  $('cmNote').textContent = lump > 0 ? L('cmN') : '';
+  const opts = [...new Set([0,25,50,100,200,300,extra])].sort((a,b) => a-b);
+  $('cmp').innerHTML = opts.map(x => {
+    const s = Core.simulate(cfg, x, 0, null, TODAY, exF), ee = months(s.end, base.end), c = Core.crossDate(s, mv, dep, TODAY);
+    return `<tr class="${x===extra?'sel':''}" data-v="${x}"><td>+${money(x)}${x===0?`<span class="now">${L('asNow')}</span>`:''}</td>
+      <td class="cb">${exF ? `${money(cfg.pmt,2)} + ${money(x)}` : money(cfg.pmt + x, 2)}</td><td class="cv">${s.stuck?'—':mstr(s.end)}</td><td class="${ee>0?'pos':''}">${dur(ee)}</td>
+      <td class="${base.futInt-s.futInt>0.5?'pos':''}"><b>${money(Math.max(0, base.futInt - s.futInt))}</b></td><td class="${c==='now'?'pos':'cs'}">${cTxt(c)}</td></tr>`;
+  }).join('');
+
+  drawChart(cfg, base, cur, cv, cx, mv);
+  loanSnap = {cfg, cur, mv, dep}; renderTi();
+}
+
+function drawDonut(parts, tot, id='donut'){
+  const cx=120, cy=120, R=110, r=78, gap=.02; let a0 = -Math.PI/2, html = '';
+  const pt = (rad,a) => [cx+rad*Math.cos(a), cy+rad*Math.sin(a)];
+  for (const p of parts){
+    const span = Math.max(0,p[2])/tot*Math.PI*2; if (span <= gap*1.5){ a0 += span; continue; }
+    if (span >= Math.PI*2 - 1e-6){ html += `<circle cx="${cx}" cy="${cy}" r="${(R+r)/2}" fill="none" stroke="${p[1]}" stroke-width="${R-r}"/>`; break; }
+    const a1 = a0 + span - gap, big = (a1-a0) > Math.PI ? 1 : 0;
+    const [x1,y1]=pt(R,a0),[x2,y2]=pt(R,a1),[x3,y3]=pt(r,a1),[x4,y4]=pt(r,a0);
+    html += `<path d="M${x1} ${y1}A${R} ${R} 0 ${big} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${big} 0 ${x4} ${y4}Z" fill="${p[1]}"/>`;
+    a0 += span;
+  }
+  $(id).innerHTML = html;
+}
+
+let chartState = null;
+function niceMax(v){ const raw = Math.max(v,1)*1.08/4, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  for (const m of [1,2,2.5,5,10]) if (m*mag >= raw) return m*mag*4; return raw*4; }
+// axis with round steps (1-2-2.5-5) and 3..5 gridlines, tight to the data
+function niceAxis(v, most=5){ v = Math.max(v,1)*1.02; const mag = Math.pow(10, Math.floor(Math.log10(v/most)));
+  for (const m of [1,2,2.5,5,10,20]){ const step = m*mag, k = Math.ceil(v/step); if (k <= most) return {max: k*step, step, k}; }
+  return {max: v, step: v/4, k: 4}; }
+const kfmt = v => !v ? '0' : '$' + (v>=1000 ? (+(v/1000).toFixed(1)) + 'k' : Math.round(v));
+function drawChart(cfg, base, cur, cv0, cx, mv){
+  // drawn at the real pixel size of the box, so text keeps its size on a phone
+  const W = Math.max(300, Math.round($('chart').clientWidth || 880)), H = W < 560 ? 250 : Math.round(Math.min(360, Math.max(290, W*.39)));
+  $('chart').style.height = H + 'px';
+  const Lp = W < 560 ? 46 : 56, R = W < 560 ? 12 : 20, Tp = 20, B = 32, all = st.view==='all';
+  document.querySelectorAll('#chView button').forEach(b => b.classList.toggle('on', b.dataset.v===st.view));
+  const startD = cfg.start && cfg.start <= cfg.first ? cfg.start : Core.payDate(cfg.first, cfg.perYear, -1);
+  // past car value: estimate between purchase price and today's value
+  const cv = d => (d < TODAY && cfg.price > 0 && mv > 0 && startD < TODAY)
+    ? cfg.price * Math.pow(mv/cfg.price, Math.min(1, Math.max(0, (d-startD)/(TODAY-startD)))) : cv0(d);
+  const t0 = all ? Math.min(+startD, +TODAY) : +TODAY, t1 = Math.max(base.end.getTime(), cur.end.getTime(), +TODAY + 180*864e5);
+  const ok = r => !r.stuck && r.pay > 0;
+  const pts = s => all ? [{date:new Date(t0), bal:cfg.principal}, ...s.rows.filter(ok)] : [{date:TODAY, bal:s.balNow}, ...s.fut.filter(ok)];
+  const pc = pts(cur), pb = pts(base);
+  const ax = niceAxis(Math.max(5000, ...pc.map(p=>p.bal), cv(new Date(t0)))), maxY = ax.max;
+  const X = t => Lp + (t-t0)/(t1-t0)*(W-Lp-R), Y = v => Tp + (1 - Math.min(v,maxY)/maxY)*(H-Tp-B);
+  const line = a => a.map((p,i) => (i?'L':'M') + X(+p.date).toFixed(1) + ' ' + Y(p.bal).toFixed(1)).join('');
+  const css = getComputedStyle(document.documentElement), C = k => css.getPropertyValue(k).trim();
+  let zu = '', ze = '';
+  for (let i=1; i<pc.length; i++){
+    const a = pc[i-1], b = pc[i], av = cv(a.date), bv = cv(b.date);
+    const seg = `M${X(+a.date).toFixed(1)} ${Y(a.bal).toFixed(1)}L${X(+b.date).toFixed(1)} ${Y(b.bal).toFixed(1)}L${X(+b.date).toFixed(1)} ${Y(bv).toFixed(1)}L${X(+a.date).toFixed(1)} ${Y(av).toFixed(1)}Z`;
+    if ((a.bal+b.bal) > (av+bv)) zu += seg; else ze += seg;
+  }
+  let vPast = '', vFut = '';
+  for (let t=t0; t<=t1+864e5; t+=14*864e5){ const pt = X(t).toFixed(1) + ' ' + Y(cv(new Date(t))).toFixed(1);
+    if (t < +TODAY){ vPast += (vPast?'L':'M') + pt; if (t + 14*864e5 >= +TODAY) vPast += 'L' + X(+TODAY).toFixed(1) + ' ' + Y(cv(TODAY)).toFixed(1); } else { if (!vFut) vFut = 'M' + X(+TODAY).toFixed(1) + ' ' + Y(cv(TODAY)).toFixed(1); vFut += 'L' + pt; } }
+  let g = '';
+  for (let i=0; i<=ax.k; i++){ const v = ax.step*i; g += `<line x1="${Lp}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C('--grid')}"/><text x="${Lp-10}" y="${Y(v)+4}" fill="${C('--mute')}" font-size="11.5" text-anchor="end">${kfmt(v)}</text>`; }
+  const y0 = new Date(t0).getFullYear(), y1 = new Date(t1).getFullYear(), yStep = Math.ceil((y1 - y0)/Math.max(3, Math.floor((W-Lp-R)/60))) || 1;
+  for (let y = y0+1; y <= y1; y += yStep){ const t = +new Date(y,0,1); g += `<text x="${X(t)}" y="${H-10}" fill="${C('--mute')}" font-size="11.5" text-anchor="middle">${y}</text>`; }
+  const xT = X(+TODAY), bNow = cur.balNow;
+  let marks = all ? `<line x1="${xT}" x2="${xT}" y1="${Tp}" y2="${H-B}" stroke="${C('--ink2')}" stroke-opacity=".5" stroke-dasharray="2 3"/>` : '';
+  marks += `<circle cx="${xT}" cy="${Y(bNow)}" r="5" fill="${C('--card')}" stroke="${C('--blue')}" stroke-width="3"/>
+    <text x="${xT+10}" y="${Y(bNow) + (Y(bNow) - Tp < 40 ? 20 : -10)}" fill="${C('--ink2')}" font-size="11.5" font-weight="600">${L('todayDebt')} ${money(bNow)}</text>`;
+  if (!cur.stuck) marks += `<circle cx="${X(+cur.end)}" cy="${Y(0)}" r="5" fill="${C('--blue')}" stroke="${C('--card')}" stroke-width="2"/>
+    <text x="${Math.max(Lp+30, Math.min(X(+cur.end), W-R-30))}" y="${Y(0)-11}" fill="${C('--blue')}" font-size="11.5" font-weight="600" text-anchor="middle">${mstr(cur.end)}</text>`;
+  if (cx && cx!=='now'){
+    const xx = X(+cx), yy = Y(cv(cx)), lbl = `${L('out')}: ${mstr(cx)}`, w = lbl.length*6.4 + 18, lx = Math.max(Lp, Math.min(xx - w/2, W-R-w));
+    marks += `<line x1="${xx}" x2="${xx}" y1="${Tp+26}" y2="${H-B}" stroke="${C('--mint')}" stroke-dasharray="3 4"/>
+      <circle cx="${xx}" cy="${yy}" r="5" fill="${C('--mint')}" stroke="${C('--card')}" stroke-width="2"/>
+      <rect x="${lx}" y="${Tp}" width="${w}" height="22" rx="6" fill="${C('--mint')}"/><text x="${lx+w/2}" y="${Tp+15}" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">${lbl}</text>`;
+  }
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" id="svg" style="font-family:var(--f)">
+    ${g}
+    <path d="${zu}" fill="${C('--coral')}" fill-opacity=".16"/><path d="${ze}" fill="${C('--mint')}" fill-opacity=".16"/>
+    <path d="${line(pb)}" fill="none" stroke="${C('--slate')}" stroke-width="1.8" stroke-dasharray="5 5"/>
+    <path d="${vPast}" fill="none" stroke="${C('--mint')}" stroke-width="2.2" stroke-dasharray="6 4" stroke-opacity=".8"/>
+    <path d="${vFut}" fill="none" stroke="${C('--mint')}" stroke-width="2.4"/>
+    <path d="${line(pc)}" fill="none" stroke="${C('--blue')}" stroke-width="2.8"/>
+    ${marks}
+    <line id="hov" y1="${Tp}" y2="${H-B}" stroke="${C('--ink')}" stroke-opacity="0" stroke-dasharray="2 4"/>
+    <circle id="hovD" r="4.5" fill="${C('--blue')}" opacity="0"/><circle id="hovV" r="4.5" fill="${C('--mint')}" opacity="0"/>
+    <rect x="${Lp}" y="${Tp}" width="${W-Lp-R}" height="${H-Tp-B}" fill="transparent" id="hit"/>
+  </svg>`;
+  chartState = {W, Lp, R, t0, t1, Y, pc, pb, cv, rows: cur.rows.filter(ok)};
+}
+
+// one bar per payment: blue = principal, red = interest ($ or % of the payment)
+let flowState = null;
+function drawFlow(cfg, cur){
+  const box = $('flowChart'), rows = cur.rows.filter(r => !r.stuck && r.pay > 0), pct = st.flPct;
+  document.querySelectorAll('#flMode button').forEach(b => b.classList.toggle('on', (b.dataset.v==='pct') === pct));
+  if (!rows.length){ box.innerHTML = ''; flowState = null; return; }
+  const W = Math.max(300, Math.round(box.clientWidth || 880)), H = W < 560 ? 200 : 230;
+  box.style.height = H + 'px';
+  const Lp = W < 560 ? 42 : 50, R = 8, Tp = 14, B = 24;
+  const reg = rows.filter(r => !r.lump).map(r => r.pay);
+  const ax = pct ? {max:100, step:25, k:4} : niceAxis(Math.max(...(reg.length ? reg : rows.map(r=>r.pay)))), maxY = ax.max;
+  const n = rows.length, bw = (W-Lp-R)/n;
+  // thin bars: no gaps and a slight overlap, so there are no uneven stripes; wide bars keep a gap
+  const gap = bw >= 5 ? Math.min(2, bw*.22) : 0, ov = gap ? 0 : .5;
+  const Y = v => Tp + (1 - Math.min(v,maxY)/maxY)*(H-Tp-B);
+  const css = getComputedStyle(document.documentElement), C = k => css.getPropertyValue(k).trim();
+  let bars = '', g = '', iNow = rows.findIndex(r => r.future);
+  for (let i=0; i<=ax.k; i++){ const v = ax.step*i, y = Math.round(Y(v)) + .5;
+    g += `<line x1="${Lp}" x2="${W-R}" y1="${y}" y2="${y}" stroke="${C('--grid')}"/><text x="${Lp-8}" y="${y+4}" fill="${C('--mute')}" font-size="11" text-anchor="end">${pct ? v + '%' : money(v)}</text>`; }
+  let lastY = null, lastX = -1e9;
+  rows.forEach((r,i) => {
+    const x = Lp + i*bw, w = Math.max(.6, bw-gap) + ov, op = r.future ? 1 : .42;
+    const top = pct ? 100 : Math.min(r.pay, maxY), it = pct ? r.interest/r.pay*100 : Math.min(r.interest, top);
+    bars += `<rect x="${x.toFixed(2)}" y="${Y(it).toFixed(2)}" width="${w.toFixed(2)}" height="${(Y(0)-Y(it)).toFixed(2)}" fill="${C('--coral')}" fill-opacity="${op}"/>`;
+    bars += `<rect x="${x.toFixed(2)}" y="${Y(top).toFixed(2)}" width="${w.toFixed(2)}" height="${(Y(it)-Y(top)).toFixed(2)}" fill="${C('--blue')}" fill-opacity="${op}"/>`;
+    if (!pct && r.pay > maxY) bars += `<rect x="${(x-1).toFixed(2)}" y="${Tp-2}" width="${(w+2).toFixed(2)}" height="4" rx="1" fill="${C('--sun')}"/>`;
+    const yy = r.date.getFullYear();
+    if (yy !== lastY){ lastY = yy; if (i && x - lastX > 34){ lastX = x; g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${H-B}" y2="${H-B+4}" stroke="${C('--line2')}"/><text x="${x.toFixed(1)}" y="${H-7}" fill="${C('--mute')}" font-size="11" text-anchor="middle">${yy}</text>`; } }
+  });
+  let marks = '';
+  if (iNow > 0){ const xn = (Lp + iNow*bw).toFixed(1);
+    marks += `<line x1="${xn}" x2="${xn}" y1="${Tp}" y2="${H-B}" stroke="${C('--ink')}" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity=".7"/><rect x="${+xn+4}" y="${Tp+1}" width="${L('todayL').length*6.4+12}" height="17" rx="5" fill="${C('--card')}" fill-opacity=".9"/><text x="${+xn+10}" y="${Tp+13}" fill="${C('--ink')}" font-size="11" font-weight="600">${L('todayL')}</text>`; }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" id="fsvg" style="font-family:var(--f)">${g}${bars}${marks}<line id="fhov" y1="${Tp}" y2="${H-B}" stroke="${C('--ink')}" stroke-opacity="0"/><rect id="fhit" x="${Lp}" y="${Tp}" width="${W-Lp-R}" height="${H-Tp-B}" fill="transparent"/></svg>`;
+  flowState = {W, Lp, bw, rows};
+}
+// charts: mouse hover on desktop, tap on a phone
+function flowHover(e){
+  if (!flowState || e.target.id!=='fhit') return;
+  const {W, Lp, bw, rows} = flowState, r = $('fsvg').getBoundingClientRect(), sx = (e.clientX - r.left)/r.width*W;
+  const i = Math.max(0, Math.min(rows.length-1, Math.floor((sx-Lp)/bw))), p = rows[i];
+  const pr = p.pay - p.interest, sp = Math.round(pr/p.pay*100);
+  $('fhov').setAttribute('x1', Lp+(i+.5)*bw); $('fhov').setAttribute('x2', Lp+(i+.5)*bw); $('fhov').setAttribute('stroke-opacity', .3);
+  tip.innerHTML = `<b>${fill(L('tPay'), {d: dstr(p.date)})}</b>${p.future?'':` <span class="tm">· ${L('paid')}</span>`}<br>${money(p.pay,2)}${p.lump?` <span class="ty">(${L('lmT')})</span>`:''}<hr><span class="tb">${money(pr,2)}</span> ${L('tPr')} <span class="tm">· ${sp}%</span><br><span class="tr">${money(p.interest,2)}</span> ${L('tIn')} <span class="tm">· ${100-sp}%</span><br><span class="tm">${L('tBal')} ${money(p.bal)}</span>`;
+  tip.classList.add('show'); placeTip(e.clientX, e.clientY - 6, e.clientY + 16);
+}
+$('flowChart').addEventListener('pointermove', flowHover);
+$('flowChart').addEventListener('pointerdown', flowHover);
+$('flowChart').addEventListener('pointerleave', e => { if (e.pointerType==='touch') return; hideTip(); if ($('fhov')) $('fhov').setAttribute('stroke-opacity', 0); });
+function chartHover(e){
+  if (!chartState || e.target.id!=='hit') return;
+  const {W, Lp, R, t0, t1, Y, pc, pb, cv} = chartState, r = $('svg').getBoundingClientRect();
+  const sx = (e.clientX - r.left)/r.width*W, d = new Date(t0 + (sx-Lp)/(W-Lp-R)*(t1-t0));
+  const at = a => { if (d >= a[a.length-1].date) return 0; let b = a[0].bal; for (const p of a){ if (p.date <= d) b = p.bal; else break; } return b; };
+  const bc = at(pc), bb = at(pb), v = cv(d), df = v - bc;
+  $('hov').setAttribute('x1',sx); $('hov').setAttribute('x2',sx); $('hov').setAttribute('stroke-opacity',.35);
+  $('hovD').setAttribute('cx',sx); $('hovD').setAttribute('cy',Y(bc)); $('hovD').setAttribute('opacity',1);
+  $('hovV').setAttribute('cx',sx); $('hovV').setAttribute('cy',Y(v)); $('hovV').setAttribute('opacity',1);
+  const np = chartState.rows.find(r => r.date >= d && !r.stuck);
+  const sp = np ? Math.round((np.pay-np.interest)/np.pay*100) : 0;
+  tip.innerHTML = `<b>${dstr(d)}</b><br>${L('tDebt')}: <b class="tb">${money(bc)}</b>${Math.abs(bb-bc)>1?` <span class="tm">(${L('tBase')} ${money(bb)})</span>`:''}<br>${L('tVal')}: <b class="tg">${money(v)}</b><br>${L('tDiff')}: <b class="${df>=0?'tg':'tr'}">${df>=0?'+':'−'}${money(Math.abs(df))}</b>` +
+    (np ? `<hr>${fill(L('tPay'), {d: dstr(np.date)})}: <b>${money(np.pay,2)}</b><br><span class="tb">${money(np.pay-np.interest,2)}</span> ${L('tPr')} <span class="tm">${sp}%</span> · <span class="tr">${money(np.interest,2)}</span> ${L('tIn')} <span class="tm">${100-sp}%</span>` : '');
+  tip.classList.add('show'); placeTip(e.clientX, e.clientY - 6, e.clientY + 16);
+}
+$('chart').addEventListener('pointermove', chartHover);
+$('chart').addEventListener('pointerdown', chartHover);
+$('chart').addEventListener('pointerleave', e => { if (e.pointerType==='touch') return; hideTip(); if ($('hov')){ $('hov').setAttribute('stroke-opacity',0); $('hovD').setAttribute('opacity',0); $('hovV').setAttribute('opacity',0); } });
+// a tap anywhere else closes a chart tooltip on a phone
+document.addEventListener('pointerdown', e => { if (e.pointerType==='touch' && !e.target.closest('#chart,#flowChart,#tChart,.q')) hideTip(); });
+
+/* =================== trade-in tab =================== */
+const TI_DEF = { tPrice:42000, tFees:0, tTax:13, tDown:0, tRate:7.99, tTerm:84, tDep:15, perYear:26 };
+const ti = { owedAuto:true, offerAuto:true, perYear:26 };
+let loanSnap = null;
+function tiDefaults(){
+  for (const k of ['tPrice','tFees','tTax','tDown','tRate','tTerm','tDep']) $(k).value = TI_DEF[k];
+  $('tCredit').checked = true; ti.perYear = TI_DEF.perYear; ti.owedAuto = true; ti.offerAuto = true;
+}
+// what the new loan is: price + fees + tax − (offer − owed) − cash
+function tiCalc(p, owed, offer){
+  const base = Math.max(0, p.price + p.fees - (p.credit ? offer : 0)), tax = base*p.taxP/100, eq = offer - owed;
+  const need = Math.max(0, p.price + p.fees + tax - eq), dn = Math.min(p.down, need);
+  return { base, tax, eq, dn, fin: need - dn };
+}
+function renderTi(){
+  if (!loanSnap) return;
+  const {cfg, cur, mv, dep} = loanSnap;
+  if (ti.owedAuto && document.activeElement!==$('tOwed')) $('tOwed').value = cur.balNow.toFixed(2);
+  if (ti.offerAuto && document.activeElement!==$('tOffer')) $('tOffer').value = mv;
+  const owed = num('tOwed'), offer = num('tOffer');
+  const p = { price: num('tPrice'), fees: num('tFees'), taxP: Math.min(30, num('tTax')), down: num('tDown'), credit: $('tCredit').checked };
+  const rate = num('tRate'), term = Math.max(1, num('tTerm')||1), tdep = Math.min(90, num('tDep')), py = ti.perYear;
+  document.querySelectorAll('#tFreq button').forEach(b => b.classList.toggle('on', +b.dataset.f===py));
+  const links = [];
+  if (!ti.owedAuto) links.push(`<a id="tOwedU">${fill(L('tiUseAuto'), {x: money(cur.balNow)})}</a>`);
+  if (!ti.offerAuto) links.push(`<a id="tOfferU">${fill(L('tiUseMv'), {x: money(mv)})}</a>`);
+  $('tAutoLine').innerHTML = links.length ? links.join(' · ') : L('tiAuto');
+  if ($('tOwedU')) $('tOwedU').onclick = () => { ti.owedAuto = true; schedule(); };
+  if ($('tOfferU')) $('tOfferU').onclick = () => { ti.offerAuto = true; schedule(); };
+
+  const c = tiCalc(p, owed, offer), n = Core.nPayments(term, py);
+  const pmt = Core.annuity(c.fin, rate, py, n), per = ' ' + L('per'+py);
+  const sim = Core.simulate({principal: c.fin, rate, perYear: py, first: Core.payDate(TODAY, py, 1), pmt}, 0, 0, null, TODAY, 0);
+  const has = c.fin > 0.5;
+
+  // KPIs
+  $('tkFin').textContent = money(c.fin);
+  $('tkFinS').textContent = c.eq < 0 ? fill(L('k_tFinS'), {x: money(-c.eq)}) : L('k_tFinS0');
+  $('tkPmt').textContent = has ? money(pmt, 2) : '—';
+  $('tkPmtS').textContent = (has ? L('per'+py) + ' · ' : '') + fill(L('k_tPmtS'), {x: money(cfg.pmt, 2) + ' ' + L('per'+cfg.perYear)});
+  const neg = c.eq < 0;
+  $('tkNegL').textContent = neg ? L('k_tNeg') : L('k_tPos');
+  $('tkNegIc').setAttribute('stroke', neg ? 'var(--coral)' : 'var(--mint)');
+  $('tkNeg').textContent = money(Math.abs(c.eq)); $('tkNeg').className = 'v n ' + (neg ? 'neg' : 'pos');
+  $('tkNegS').textContent = neg ? L('k_tNegS') : L('k_tPosS');
+  $('tkInt').textContent = has ? money(sim.futInt) : '—';
+  $('tkIntS').textContent = has && !sim.stuck ? fill(L('k_tIntS'), {y: dur(months(TODAY, sim.end)), d: mstr(sim.end)}) : '';
+
+  // waterfall
+  const segs = [['wfPrice', p.price, 'var(--blue)'], ['wfFees', p.fees, 'var(--slate)'], ['wfTax', c.tax, 'var(--sun)'], ['wfNeg', neg ? -c.eq : 0, 'var(--violet)']];
+  const posSum = segs.reduce((s,x) => s + x[1], 0) || 1;
+  $('tBar').innerHTML = segs.filter(x => x[1] > 0).map(x => `<i style="width:${x[1]/posSum*100}%;background:${x[2]}" title="${L(x[0]).replace('{p}', p.taxP)}"></i>`).join('');
+  const row = (k, sub, v, cls='', dot='') => `<div class="wfr ${cls}"><span class="k">${dot?`<i style="background:${dot}"></i>`:''}<span>${k}${sub?`<small>${sub}</small>`:''}</span></span><b class="n">${v}</b></div>`;
+  const saved = p.credit ? Math.min(offer, p.price + p.fees)*p.taxP/100 : 0;
+  let wf = row(L('wfPrice'), '', '+' + money(p.price), '', 'var(--blue)');
+  if (p.fees > 0) wf += row(L('wfFees'), '', '+' + money(p.fees), '', 'var(--slate)');
+  wf += row(fill(L('wfTax'), {p: p.taxP}), fill(L('wfTaxS'), {b: money(c.base)}) + (saved > 0.5 ? ' · <span class="pos">' + fill(L('wfTaxSave'), {x: money(saved)}) + '</span>' : ''), '+' + money(c.tax), '', 'var(--sun)');
+  wf += neg ? row(L('wfNeg'), fill(L('wfNegS'), {o: money(owed), v: money(offer)}), '+' + money(-c.eq), 'neg', 'var(--violet)')
+            : row(L('wfPos'), fill(L('wfPosS'), {o: money(owed), v: money(offer)}), '−' + money(c.eq), 'pos', 'var(--mint)');
+  if (c.dn > 0) wf += row(L('wfDown'), '', '−' + money(c.dn), 'pos', 'var(--mint)');
+  wf += row(L('wfTot'), has ? money(pmt, 2) + per + ' · ' + term + ' ' + L('mo') + ' · ' + rate + '%' : '', money(c.fin), 'wsum');
+  $('tWf').innerHTML = wf;
+
+  // what the new car really costs: price, fees, tax, old minus, interest
+  const tint = has ? sim.futInt : 0;
+  const tparts = [['tdPrice', 'var(--blue)', p.price], ['wfFees', 'var(--slate)', p.fees], ['tdTax', 'var(--sun)', c.tax],
+    ['wfNeg', 'var(--violet)', neg ? -c.eq : 0], ['tdInt', 'var(--coral)', tint]].filter(x => x[2] > 0.5);
+  const ttot = tparts.reduce((a,x) => a + x[2], 0) || 1;
+  drawDonut(tparts, ttot, 'tDonut');
+  $('tdTot').textContent = money(ttot);
+  const tli = x => `<div class="li"><div class="dot" style="background:${x[1]}"></div><div><div class="k">${L(x[0])}</div><div class="v n">${money(x[2])}</div></div><div class="p">${Math.round(x[2]/ttot*100)}%</div></div>`;
+  const tsum = a => a.reduce((s,x) => s + x[2], 0);
+  const gCar = tparts.filter(x => x[0]==='tdPrice' || x[0]==='wfFees' || x[0]==='tdTax'), gOver = tparts.filter(x => x[0]==='wfNeg' || x[0]==='tdInt');
+  const tgrp = (k, a) => a.length ? `<div class="bgrp"><div class="bgh">${L(k)}<b>${money(tsum(a))} <span>· ${Math.round(tsum(a)/ttot*100)}%</span></b></div><div class="lgrid">${a.map(tli).join('')}</div></div>` : '';
+  $('tLg').innerHTML = tgrp('tdG1', gCar) + tgrp('tdG2', gOver);
+  const paidBy = [];
+  if (!neg && c.eq > 0.5) paidBy.push(fill(L('tdEq'), {x: money(c.eq)}));
+  if (c.dn > 0) paidBy.push(fill(L('tdDown'), {x: money(c.dn)}));
+  if (has) paidBy.push(fill(L('tdLoan'), {x: money(sim.futPay), n: sim.fut.length, p: money(pmt,2)}));
+  $('tdNote').innerHTML = paidBy.length ? L('tdHow') + ' ' + paidBy.join(' + ') : '';
+
+  drawTiChart(c.fin, sim, p.price, tdep, has);
+
+  // now or later: the old loan keeps going, the car keeps losing value
+  const shift = owed - cur.balNow, cross = offer >= owed ? 'now' : cur.fut.find(r => !r.stuck && r.bal + shift <= offer * Core.carValue(1, dep, r.date, TODAY))?.date;
+  const pts = [0, 6, 12, 24].map(m => ({m, d: m ? Core.payDate(TODAY, 12, m) : TODAY}));
+  if (cross instanceof Date && !pts.some(x => Math.abs(x.d - cross) < 45*864e5)) pts.push({m: months(TODAY, cross), d: cross, x: true});
+  pts.sort((a,b) => a.d - b.d);
+  $('tWhen').innerHTML = pts.filter(x => x.d <= cur.end || !x.m).map(x => {
+    const last = cur.rows.filter(r => r.date <= x.d).pop();
+    const ow = x.m ? Math.max(0, (last ? last.bal : cfg.principal) + shift) : owed;
+    const of = offer * Core.carValue(1, dep, x.d, TODAY);
+    const cc = tiCalc(p, ow, of), pp = Core.annuity(cc.fin, rate, py, n);
+    const paid = cur.fut.filter(r => r.date <= x.d).reduce((s,r) => s + r.pay, 0);
+    const lbl = !x.m ? L('whNow') : `${fill(L('whM'), {m: dur(x.m)})}<small>${x.x ? L('whX') + ' · ' : ''}${mstr(x.d)}</small>`;
+    return `<tr class="${!x.m?'sel':''}"><td>${lbl}</td><td>${money(ow)}</td><td class="cv">${money(of)}</td>
+      <td class="${cc.eq<0?'neg':'pos'}">${cc.eq<0 ? money(-cc.eq) : fill(L('whPlus'), {x: money(cc.eq)})}</td><td class="cb">${money(cc.fin)}</td><td><b>${money(pp,2)}</b></td><td>${money(paid)}</td></tr>`;
+  }).join('');
+
+  // keep vs swap
+  const sCross = c => c==='now' ? L('now') : (c ? mstr(c) : L('kcNever'));
+  const card = (t, rows, cls) => `<div class="opt ${cls}"><h3>${t}</h3>${rows.map(r => `<div class="r"><span>${r[0]}</span><b class="n ${r[2]||''}">${r[1]}</b></div>`).join('')}</div>`;
+  $('tKc').innerHTML =
+    card(L('kcKeep'), [[L('kcPay'), money(cfg.pmt,2) + ' ' + L('per'+cfg.perYear)], [L('kcEnd'), cur.stuck ? '—' : mstr(cur.end)], [L('kcInt'), money(cur.futInt), 'neg'],
+      [L('kcAll'), money(cur.futPay)], [L('kcCross'), sCross(cross)], [L('kcVal'), '≈ ' + money(Core.carValue(mv, dep, cur.end, TODAY))]], '') +
+    card(L('kcSwap'), [[L('kcPay'), has ? money(pmt,2) + per : '—'], [L('kcEnd'), has && !sim.stuck ? mstr(sim.end) : '—'], [L('kcInt'), money(has ? sim.futInt : 0), 'neg'],
+      [L('kcAll'), money((has ? sim.futPay : 0) + c.dn)], [L('kcCross'), has ? sCross(Core.crossDate(sim, p.price, tdep, TODAY)) : L('now')], [L('kcVal'), '≈ ' + money(Core.carValue(p.price, tdep, has ? sim.end : TODAY, TODAY))]], 'swap');
+}
+
+// new loan: debt vs new car value
+let tiState = null;
+function drawTiChart(fin, sim, price, tdep, has){
+  const box = $('tChart');
+  const W = Math.max(300, Math.round(box.clientWidth || 880)), H = W < 560 ? 250 : Math.round(Math.min(340, Math.max(280, W*.36)));
+  box.style.height = H + 'px';
+  const Lp = W < 560 ? 46 : 56, R = W < 560 ? 12 : 20, Tp = 20, B = 32;
+  const pts = [{date: TODAY, bal: fin}, ...(has ? sim.fut.filter(r => !r.stuck && r.pay > 0) : [])];
+  const cv = d => Core.carValue(price, tdep, d, TODAY);
+  const t0 = +TODAY, t1 = Math.max(+pts[pts.length-1].date, t0 + 365*864e5);
+  const ax = niceAxis(Math.max(5000, fin, price)), maxY = ax.max;
+  const X = t => Lp + (t-t0)/(t1-t0)*(W-Lp-R), Y = v => Tp + (1 - Math.min(v,maxY)/maxY)*(H-Tp-B);
+  const css = getComputedStyle(document.documentElement), C = k => css.getPropertyValue(k).trim();
+  let g = '', zu = '', ze = '', vl = '';
+  for (let i=0; i<=ax.k; i++){ const v = ax.step*i; g += `<line x1="${Lp}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${C('--grid')}"/><text x="${Lp-10}" y="${Y(v)+4}" fill="${C('--mute')}" font-size="11.5" text-anchor="end">${kfmt(v)}</text>`; }
+  const y0 = new Date(t0).getFullYear(), y1 = new Date(t1).getFullYear(), yStep = Math.ceil((y1 - y0)/Math.max(3, Math.floor((W-Lp-R)/60))) || 1;
+  for (let y = y0+1; y <= y1; y += yStep){ g += `<text x="${X(+new Date(y,0,1))}" y="${H-10}" fill="${C('--mute')}" font-size="11.5" text-anchor="middle">${y}</text>`; }
+  for (let i=1; i<pts.length; i++){
+    const a = pts[i-1], b = pts[i], av = cv(a.date), bv = cv(b.date);
+    const seg = `M${X(+a.date).toFixed(1)} ${Y(a.bal).toFixed(1)}L${X(+b.date).toFixed(1)} ${Y(b.bal).toFixed(1)}L${X(+b.date).toFixed(1)} ${Y(bv).toFixed(1)}L${X(+a.date).toFixed(1)} ${Y(av).toFixed(1)}Z`;
+    if (a.bal + b.bal > av + bv) zu += seg; else ze += seg;
+  }
+  for (let t=t0; t<=t1+864e5; t+=14*864e5) vl += (vl?'L':'M') + X(t).toFixed(1) + ' ' + Y(cv(new Date(t))).toFixed(1);
+  const line = pts.map((q,i) => (i?'L':'M') + X(+q.date).toFixed(1) + ' ' + Y(q.bal).toFixed(1)).join('');
+  let marks = `<circle cx="${X(t0)}" cy="${Y(fin)}" r="5" fill="${C('--card')}" stroke="${C('--blue')}" stroke-width="3"/>
+    <text x="${X(t0)+10}" y="${Y(fin) + (Y(fin) - Tp < 40 ? 20 : -10)}" fill="${C('--ink2')}" font-size="11.5" font-weight="600">${L('tcStart')} ${money(fin)}</text>`;
+  if (has && !sim.stuck) marks += `<circle cx="${X(+sim.end)}" cy="${Y(0)}" r="5" fill="${C('--blue')}" stroke="${C('--card')}" stroke-width="2"/>
+    <text x="${Math.max(Lp+30, Math.min(X(+sim.end), W-R-30))}" y="${Y(0)-11}" fill="${C('--blue')}" font-size="11.5" font-weight="600" text-anchor="middle">${mstr(sim.end)}</text>`;
+  const cx = has ? Core.crossDate(sim, price, tdep, TODAY) : 'now';
+  if (cx instanceof Date){
+    const xx = X(+cx), yy = Y(cv(cx)), lbl = `${L('out')}: ${mstr(cx)}`, w = lbl.length*6.4 + 18, lx = Math.max(Lp, Math.min(xx - w/2, W-R-w));
+    marks += `<line x1="${xx}" x2="${xx}" y1="${Tp+26}" y2="${H-B}" stroke="${C('--mint')}" stroke-dasharray="3 4"/>
+      <circle cx="${xx}" cy="${yy}" r="5" fill="${C('--mint')}" stroke="${C('--card')}" stroke-width="2"/>
+      <rect x="${lx}" y="${Tp}" width="${w}" height="22" rx="6" fill="${C('--mint')}"/><text x="${lx+w/2}" y="${Tp+15}" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">${lbl}</text>`;
+  }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" id="tsvg" style="font-family:var(--f)">${g}
+    <path d="${zu}" fill="${C('--coral')}" fill-opacity=".16"/><path d="${ze}" fill="${C('--mint')}" fill-opacity=".16"/>
+    <path d="${vl}" fill="none" stroke="${C('--mint')}" stroke-width="2.4"/><path d="${line}" fill="none" stroke="${C('--blue')}" stroke-width="2.8"/>
+    ${marks}<line id="thov" y1="${Tp}" y2="${H-B}" stroke="${C('--ink')}" stroke-opacity="0" stroke-dasharray="2 4"/>
+    <circle id="thovD" r="4.5" fill="${C('--blue')}" opacity="0"/><circle id="thovV" r="4.5" fill="${C('--mint')}" opacity="0"/>
+    <rect x="${Lp}" y="${Tp}" width="${W-Lp-R}" height="${H-Tp-B}" fill="transparent" id="thit"/></svg>`;
+  tiState = {W, Lp, R, t0, t1, Y, pts, cv};
+}
+function tiHover(e){
+  if (!tiState || e.target.id!=='thit') return;
+  const {W, Lp, R, t0, t1, Y, pts, cv} = tiState, r = $('tsvg').getBoundingClientRect();
+  const sx = (e.clientX - r.left)/r.width*W, d = new Date(t0 + (sx-Lp)/(W-Lp-R)*(t1-t0));
+  let b = pts[0].bal; if (d >= pts[pts.length-1].date && pts.length > 1) b = 0; else for (const q of pts){ if (q.date <= d) b = q.bal; else break; }
+  const v = cv(d), df = v - b;
+  $('thov').setAttribute('x1',sx); $('thov').setAttribute('x2',sx); $('thov').setAttribute('stroke-opacity',.35);
+  $('thovD').setAttribute('cx',sx); $('thovD').setAttribute('cy',Y(b)); $('thovD').setAttribute('opacity',1);
+  $('thovV').setAttribute('cx',sx); $('thovV').setAttribute('cy',Y(v)); $('thovV').setAttribute('opacity',1);
+  tip.innerHTML = `<b>${dstr(d)}</b><br>${L('tDebt')}: <b class="tb">${money(b)}</b><br>${L('tVal')}: <b class="tg">${money(v)}</b><br>${L('tDiff')}: <b class="${df>=0?'tg':'tr'}">${df>=0?'+':'−'}${money(Math.abs(df))}</b>`;
+  tip.classList.add('show'); placeTip(e.clientX, e.clientY - 6, e.clientY + 16);
+}
+$('tChart').addEventListener('pointermove', tiHover);
+$('tChart').addEventListener('pointerdown', tiHover);
+$('tChart').addEventListener('pointerleave', e => { if (e.pointerType==='touch') return; hideTip(); if ($('thov')){ $('thov').setAttribute('stroke-opacity',0); $('thovD').setAttribute('opacity',0); $('thovV').setAttribute('opacity',0); } });
+['tPrice','tFees','tTax','tDown','tRate','tTerm','tDep'].forEach(id => $(id).addEventListener('input', schedule));
+$('tCredit').addEventListener('change', schedule);
+$('tOwed').addEventListener('input', () => { ti.owedAuto = false; schedule(); });
+$('tOffer').addEventListener('input', () => { ti.offerAuto = false; schedule(); });
+$('tFreq').onclick = e => { const b = e.target.closest('button'); if (b){ ti.perYear = +b.dataset.f; schedule(); } };
+$('tReset').onclick = () => { tiDefaults(); schedule(); };
+function setMode(m){ document.body.dataset.mode = m; store.set('al.mode', m); document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.m===m)); lastW = 0; schedule(); }
+$('modeSeg').onclick = e => { const b = e.target.closest('button'); if (b){ setMode(b.dataset.m); scrollTo(0,0); } };
+
+/* =================== wiring =================== */
+$('chips').innerHTML = [0,25,50,100,150,200].map(v => `<button class="chip" data-v="${v}">+${v}</button>`).join('');
+$('chips').onclick = e => { const v = e.target.dataset.v; if (v!=null){ st.extra = +v; $('extra').value = v; schedule(); } };
+$('cmp').onclick = e => { const tr = e.target.closest('tr'); if (tr){ st.extra = +tr.dataset.v; $('extra').value = tr.dataset.v; schedule(); } };
+$('extra').addEventListener('input', () => { st.extra = num('extra'); schedule(); });
+['price','down','rate','term'].forEach(id => $(id).addEventListener('input', () => { st.pmtAuto = true; schedule(); }));
+['first','mv','dep','lump'].forEach(id => $(id).addEventListener('input', schedule));
+$('start').addEventListener('input', () => { firstFromStart(); schedule(); });
+$('feeList').addEventListener('input', e => { if (e.target.classList.contains('fname')) delete e.target.dataset.key; else { st.pmtAuto = true; schedule(); } });
+$('feeList').addEventListener('click', e => { const b = e.target.closest('.del'); if (b){ b.parentElement.remove(); st.pmtAuto = true; schedule(); } });
+$('addFee').onclick = () => { const r = feeRow('', ''); $('feeList').append(r); r.querySelector('.fname').focus(); };
+$('lumpDate').addEventListener('input', () => { if ($('lumpDate').value){ st.lumpDate = new Date($('lumpDate').value+'T12:00'); schedule(); } });
+$('pmt').addEventListener('input', () => { st.pmtAuto = false; schedule(); });
+$('freq').onclick = e => { const b = e.target.closest('button'); if (b){ st.perYear = +b.dataset.f; st.pmtAuto = true; firstFromStart(); schedule(); } };
+$('reset').onclick = () => { loadDefaults(); schedule(); };
+$('exF').onclick = e => { const b = e.target.closest('button'); if (b){ st.exF = +b.dataset.x; schedule(); } };
+$('flMode').onclick = e => { const b = e.target.closest('button'); if (b){ st.flPct = b.dataset.v==='pct'; schedule(); } };
+$('mnav').onclick = e => { const b = e.target.closest('button'); if (b){ setTab(b.dataset.tab); scrollTo(0,0); } };
+function setTab(t){ document.body.dataset.tab = t; document.querySelectorAll('#mnav button').forEach(x => x.classList.toggle('on', x.dataset.tab===t)); if (t==='res') schedule(); }
+// redraw charts when their width changes (rotation, window resize, tab switch)
+let lastW = 0; const ro = new ResizeObserver(() => { const w = $('chart').clientWidth || $('tChart').clientWidth; if (w && Math.abs(w - lastW) > 1){ lastW = w; schedule(); } }); ro.observe($('chart')); ro.observe($('tChart'));
+$('chView').onclick = e => { const b = e.target.closest('button'); if (b){ st.view = b.dataset.v; schedule(); } };
+$('langSeg').onclick = e => { const b = e.target.closest('button'); if (b){ lang = b.dataset.l; store.set('al.lang',lang); applyStatic(); schedule(); } };
+$('themeSeg').onclick = e => { const b = e.target.closest('button'); if (b){ theme = b.dataset.t; store.set('al.theme',theme); applyStatic(); schedule(); } };
+
+loadDefaults(); tiDefaults(); applyStatic(); setTab('res'); setMode(store.get('al.mode')==='ti' ? 'ti' : 'loan'); render();
+</script>
+</body>
+</html>
